@@ -10,7 +10,7 @@
 - [x] Task 1: Chốt 5 lớp cốt lõi & xuất `submission/guideline_v0.pdf` (đúng 1 trang)
 - [x] Chuẩn bị CVAT & Pre-label: Cắt đủ 7/7 clip (50 frame, 1280×720), dựng CVAT Project #5 (`Day20-N99-Road-v2`), chạy `YOLOE-26s-seg` (5 lớp Road v2.0) nạp vào Tasks #25–#28 & đẩy `submission/prelabel/N99_clip_357_model.xml` (12 tracks)
 - [ ] Task 2: Review 10 track đầu (`0..9`) trên `clip_357` → xuất `submission/prelabel/N99_clip_357_review.xml` & chạy `prelabel_acceptance` → `submission/prelabel_report.md`
-- [ ] Task 3: Gán độc lập `clip_086` → `v0/N99_clip_086_dung.xml` + gán `clip_011`, `clip_052`
+- [x] Task 3: Đã xuất & scrub `v0/N99_clip_086_dung.xml`, `v1/N99_clip_011_dung.xml`, `v1/N99_clip_052_dung.xml` từ CVAT Tasks #25–#27 (chờ bổ sung thêm vạch `lane` trên `clip_086` & dọn QCV-22/24 ở vòng v1)
 - [ ] Task 4: Chạy `py scripts/team_sync.py run-reports --v0-only` (3 annotator: `dung`, `hieu`, `huy`)
 - [ ] Task 5: Gửi ≥ 3–4 CR (do Huy soạn) tới Coach → cập nhật `cr_form.csv`, `changelog.md`, xuất `submission/guideline_v1.pdf`
 - [ ] Task 6A: Gán độc lập `clip_086` v1 (`v1/N99_clip_086_dung.xml`) + xong `clip_011`, `clip_052` → `iaa_report.md`
