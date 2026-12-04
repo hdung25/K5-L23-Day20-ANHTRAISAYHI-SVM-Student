@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<annotations>
+  <version>1.1</version>
+  <meta>
+    <task>
+      <name>clip_226</name>
+      <size>50</size>
+      <mode>interpolation</mode>
+      <original_size>
+        <width>1280</width>
+        <height>720</height>
+      </original_size>
+    </task>
+  </meta>
+  <track id="0" label="traffic_sign" source="manual">
+    <box frame="44" outside="0" occluded="0" keyframe="1" z_order="0" xtl="204.50" ytl="409.57" xbr="233.42" ybr="438.14">
+      <attribute name="group">mandatory</attribute>
+    </box>
+    <box frame="45" outside="0" occluded="0" keyframe="1" z_order="0" xtl="155.13" ytl="408.69" xbr="186.95" ybr="436.16">
+      <attribute name="group">mandatory</attribute>
+    </box>
+    <box frame="46" outside="0" occluded="0" keyframe="1" z_order="0" xtl="95.86" ytl="405.61" xbr="129.77" ybr="433.51">
+      <attribute name="group">mandatory</attribute>
+    </box>
+    <box frame="47" outside="0" occluded="0" keyframe="1" z_order="0" xtl="98.96" ytl="415.94" xbr="129.45" ybr="431.51">
+      <attribute name="group">mandatory</attribute>
+    </box>
+    <box frame="48" outside="1" occluded="0" keyframe="1" z_order="0" xtl="98.96" ytl="415.94" xbr="129.45" ybr="431.51">
+      <attribute name="group">mandatory</attribute>
+    </box>
+  </track>
+</annotations>

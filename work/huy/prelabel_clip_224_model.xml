@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="utf-8"?>
+<annotations>
+  <version>1.1</version>
+  <meta>
+    <task>
+      <name>clip_224</name>
+      <size>50</size>
+      <mode>interpolation</mode>
+      <original_size>
+        <width>1280</width>
+        <height>720</height>
+      </original_size>
+    </task>
+  </meta>
+  <track id="0" label="traffic_sign" source="manual">
+    <box frame="0" outside="0" occluded="0" keyframe="1" z_order="0" xtl="365.90" ytl="365.60" xbr="436.01" ybr="385.93">
+      <attribute name="group">warning</attribute>
+    </box>
+    <box frame="1" outside="0" occluded="0" keyframe="1" z_order="0" xtl="348.10" ytl="363.61" xbr="422.18" ybr="382.20">
+      <attribute name="group">warning</attribute>
+    </box>
+    <box frame="2" outside="0" occluded="0" keyframe="1" z_order="0" xtl="329.91" ytl="358.07" xbr="409.18" ybr="375.55">
+      <attribute name="group">warning</attribute>
+    </box>
+    <box frame="3" outside="0" occluded="0" keyframe="1" z_order="0" xtl="311.86" ytl="347.82" xbr="392.23" ybr="370.58">
+      <attribute name="group">warning</attribute>
+    </box>
+    <box frame="4" outside="0" occluded="0" keyframe="1" z_order="0" xtl="291.51" ytl="340.93" xbr="379.51" ybr="366.15">
+      <attribute name="group">warning</attribute>
+    </box>
+    <box frame="5" outside="0" occluded="0" keyframe="1" z_order="0" xtl="274.30" ytl="335.43" xbr="361.37" ybr="360.08">
+      <attribute name="group">warning</attribute>
+    </box>
+    <box frame="6" outside="0" occluded="0" keyframe="1" z_order="0" xtl="250.29" ytl="327.83" xbr="341.49" ybr="353.63">
+      <attribute name="group">warning</attribute>
+    </box>
+    <box frame="7" outside="0" occluded="0" keyframe="1" z_order="0" xtl="226.67" ytl="322.52" xbr="322.48" ybr="348.67">
+      <attribute name="group">warning</attribute>
+    </box>
+    <box frame="8" outside="0" occluded="0" keyframe="1" z_order="0" xtl="206.33" ytl="314.43" xbr="289.81" ybr="340.99">
+      <attribute name="group">warning</attribute>
+    </box>
+    <box frame="9" outside="0" occluded="0" keyframe="1" z_order="0" xtl="182.67" ytl="306.51" xbr="285.70" ybr="335.70">
+      <attribute name="group">warning</attribute>
+    </box>
+    <box frame="10" outside="0" occluded="0" keyframe="1" z_order="0" xtl="158.12" ytl="299.40" xbr="268.90" ybr="329.26">
+      <attribute name="group">warning</attribute>
+    </box>
+    <box frame="11" outside="0" occluded="0" keyframe="1" z_order="0" xtl="136.35" ytl="289.39" xbr="249.56" ybr="321.96">
+      <attribute name="group">warning</attribute>
+    </box>
+    <box frame="12" outside="0" occluded="0" keyframe="1" z_order="0" xtl="111.68" ytl="282.27" xbr="232.06" ybr="313.95">
+      <attribute name="group">warning</attribute>
+    </box>
+    <box frame="13" outside="0" occluded="0" keyframe="1" z_order="0" xtl="87.31" ytl="271.94" xbr="215.42" ybr="306.35">
+      <attribute name="group">warning</attribute>
+    </box>
+    <box frame="14" outside="0" occluded="0" keyframe="1" z_order="0" xtl="61.01" ytl="262.29" xbr="192.89" ybr="297.45">
+      <attribute name="group">warning</attribute>
+    </box>
+    <box frame="15" outside="0" occluded="0" keyframe="1" z_order="0" xtl="34.77" ytl="252.72" xbr="169.93" ybr="288.52">
+      <attribute name="group">warning</attribute>
+    </box>
+    <box frame="16" outside="0" occluded="0" keyframe="1" z_order="0" xtl="6.94" ytl="241.08" xbr="149.47" ybr="276.04">
+      <attribute name="group">warning</attribute>
+    </box>
+    <box frame="17" outside="0" occluded="0" keyframe="1" z_order="0" xtl="16.47" ytl="228.98" xbr="98.13" ybr="256.77">
+      <attribute name="group">warning</attribute>
+    </box>
+    <box frame="18" outside="1" occluded="0" keyframe="1" z_order="0" xtl="16.47" ytl="228.98" xbr="98.13" ybr="256.77">
+      <attribute name="group">warning</attribute>
+    </box>
+  </track>
+  <track id="1" label="traffic_sign" source="manual">
+    <box frame="38" outside="0" occluded="0" keyframe="1" z_order="0" xtl="427.24" ytl="426.56" xbr="578.46" ybr="487.37">
+      <attribute name="group">mandatory</attribute>
+    </box>
+    <box frame="39" outside="0" occluded="0" keyframe="1" z_order="0" xtl="427.17" ytl="425.68" xbr="578.71" ybr="488.03">
+      <attribute name="group">mandatory</attribute>
+    </box>
+    <box frame="40" outside="0" occluded="0" keyframe="1" z_order="0" xtl="425.55" ytl="425.57" xbr="578.81" ybr="487.59">
+      <attribute name="group">mandatory</attribute>
+    </box>
+    <box frame="41" outside="0" occluded="0" keyframe="1" z_order="0" xtl="425.69" ytl="425.21" xbr="578.22" ybr="487.69">
+      <attribute name="group">mandatory</attribute>
+    </box>
+    <box frame="42" outside="0" occluded="0" keyframe="1" z_order="0" xtl="424.65" ytl="424.33" xbr="578.18" ybr="484.58">
+      <attribute name="group">mandatory</attribute>
+    </box>
+    <box frame="43" outside="0" occluded="0" keyframe="1" z_order="0" xtl="425.72" ytl="423.26" xbr="577.22" ybr="478.45">
+      <attribute name="group">mandatory</attribute>
+    </box>
+    <box frame="44" outside="0" occluded="0" keyframe="1" z_order="0" xtl="426.96" ytl="422.74" xbr="576.62" ybr="475.00">
+      <attribute name="group">mandatory</attribute>
+    </box>
+    <box frame="45" outside="0" occluded="0" keyframe="1" z_order="0" xtl="429.00" ytl="422.48" xbr="576.94" ybr="474.88">
+      <attribute name="group">mandatory</attribute>
+    </box>
+    <box frame="46" outside="0" occluded="0" keyframe="1" z_order="0" xtl="434.61" ytl="423.30" xbr="577.28" ybr="473.99">
+      <attribute name="group">mandatory</attribute>
+    </box>
+    <box frame="47" outside="0" occluded="0" keyframe="1" z_order="0" xtl="439.30" ytl="424.97" xbr="579.04" ybr="477.66">
+      <attribute name="group">mandatory</attribute>
+    </box>
+    <box frame="48" outside="0" occluded="0" keyframe="1" z_order="0" xtl="444.38" ytl="426.69" xbr="577.26" ybr="472.77">
+      <attribute name="group">mandatory</attribute>
+    </box>
+    <box frame="49" outside="0" occluded="0" keyframe="1" z_order="0" xtl="451.98" ytl="428.56" xbr="578.26" ybr="471.93">
+      <attribute name="group">mandatory</attribute>
+    </box>
+  </track>
+  <track id="2" label="traffic_sign" source="manual">
+    <box frame="29" outside="0" occluded="0" keyframe="1" z_order="0" xtl="447.71" ytl="441.63" xbr="522.56" ybr="462.18">
+      <attribute name="group">mandatory</attribute>
+    </box>
+    <box frame="30" outside="1" occluded="0" keyframe="1" z_order="0" xtl="447.71" ytl="441.63" xbr="522.56" ybr="462.18">
+      <attribute name="group">mandatory</attribute>
+    </box>
+    <box frame="31" outside="0" occluded="0" keyframe="1" z_order="0" xtl="438.62" ytl="437.19" xbr="526.29" ybr="460.11">
+      <attribute name="group">mandatory</attribute>
+    </box>
+    <box frame="32" outside="1" occluded="0" keyframe="1" z_order="0" xtl="438.62" ytl="437.19" xbr="526.29" ybr="460.11">
+      <attribute name="group">mandatory</attribute>
+    </box>
+    <box frame="34" outside="0" occluded="0" keyframe="1" z_order="0" xtl="431.49" ytl="432.15" xbr="520.98" ybr="456.95">
+      <attribute name="group">mandatory</attribute>
+    </box>
+    <box frame="35" outside="0" occluded="0" keyframe="1" z_order="0" xtl="429.13" ytl="430.37" xbr="517.37" ybr="454.73">
+      <attribute name="group">mandatory</attribute>
+    </box>
+    <box frame="36" outside="0" occluded="0" keyframe="1" z_order="0" xtl="427.78" ytl="428.67" xbr="517.09" ybr="453.44">
+      <attribute name="group">mandatory</attribute>
+    </box>
+    <box frame="37" outside="0" occluded="0" keyframe="1" z_order="0" xtl="427.77" ytl="428.14" xbr="517.69" ybr="453.20">
+      <attribute name="group">mandatory</attribute>
+    </box>
+    <box frame="38" outside="0" occluded="0" keyframe="1" z_order="0" xtl="427.29" ytl="428.15" xbr="519.49" ybr="453.08">
+      <attribute name="group">mandatory</attribute>
+    </box>
+    <box frame="39" outside="0" occluded="0" keyframe="1" z_order="0" xtl="427.10" ytl="426.74" xbr="525.51" ybr="452.86">
+      <attribute name="group">mandatory</attribute>
+    </box>
+    <box frame="40" outside="1" occluded="0" keyframe="1" z_order="0" xtl="427.10" ytl="426.74" xbr="525.51" ybr="452.86">
+      <attribute name="group">mandatory</attribute>
+    </box>
+  </track>
+  <track id="3" label="traffic_sign" source="manual">
+    <box frame="44" outside="0" occluded="0" keyframe="1" z_order="0" xtl="427.29" ytl="423.07" xbr="525.88" ybr="449.94">
+      <attribute name="group">mandatory</attribute>
+    </box>
+    <box frame="45" outside="0" occluded="0" keyframe="1" z_order="0" xtl="430.30" ytl="422.80" xbr="527.43" ybr="450.44">
+      <attribute name="group">mandatory</attribute>
+    </box>
+    <box frame="46" outside="0" occluded="0" keyframe="1" z_order="0" xtl="434.26" ytl="423.56" xbr="527.31" ybr="449.91">
+      <attribute name="group">mandatory</attribute>
+    </box>
+    <box frame="47" outside="0" occluded="0" keyframe="1" z_order="0" xtl="439.58" ytl="425.34" xbr="531.09" ybr="451.13">
+      <attribute name="group">mandatory</attribute>
+    </box>
+    <box frame="48" outside="0" occluded="0" keyframe="1" z_order="0" xtl="444.98" ytl="426.95" xbr="537.07" ybr="452.10">
+      <attribute name="group">mandatory</attribute>
+    </box>
+    <box frame="49" outside="0" occluded="0" keyframe="1" z_order="0" xtl="452.16" ytl="428.71" xbr="542.43" ybr="452.69">
+      <attribute name="group">mandatory</attribute>
+    </box>
+  </track>
+</annotations>
