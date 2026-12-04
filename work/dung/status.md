@@ -6,9 +6,10 @@
 - [x] Clone repo & chạy `check_setup.py` + `scripts/selftest.py` (xanh)
 - [x] Khởi tạo `PLAN.md`, `TEAM.md`, `submission/`, `work/` & `scripts/team_sync.py` (nâng cấp đội hình 4 người)
 - [x] Mời đủ 3 thành viên (`hieuwewe123`, `MHuy21`, `phamminhquan1101`) làm Collaborator
-- [x] Bước 0: Nhập `submission/clip_metadata.csv` & xuất `submission/session.md` (`N99`, `b89154a4`)
+- [x] Bước 0: Nhập `submission/clip_metadata.csv` & xuất `submission/session.md` (`N99`, `b89154a4`), đối chiếu khớp 100% `pool.txt` (30 clip)
 - [x] Task 1: Chốt 5 lớp cốt lõi & xuất `submission/guideline_v0.pdf` (đúng 1 trang)
-- [ ] Task 2: Chạy `prelabel_acceptance` trên 2 XML `clip_357` của Hiếu → `submission/prelabel_report.md`
+- [x] Chuẩn bị CVAT & Pre-label: Cắt đủ 7/7 clip (50 frame, 1280×720), dựng CVAT Project #5 (`Day20-N99-Road-v2`), chạy `YOLOE-26s-seg` (5 lớp Road v2.0) nạp vào Tasks #25–#28 & đẩy `submission/prelabel/N99_clip_357_model.xml` (12 tracks)
+- [ ] Task 2: Review 10 track đầu (`0..9`) trên `clip_357` → xuất `submission/prelabel/N99_clip_357_review.xml` & chạy `prelabel_acceptance` → `submission/prelabel_report.md`
 - [ ] Task 3: Gán độc lập `clip_086` → `v0/N99_clip_086_dung.xml` + gán `clip_011`, `clip_052`
 - [ ] Task 4: Chạy `py scripts/team_sync.py run-reports --v0-only` (3 annotator: `dung`, `hieu`, `huy`)
 - [ ] Task 5: Gửi ≥ 3–4 CR (do Huy soạn) tới Coach → cập nhật `cr_form.csv`, `changelog.md`, xuất `submission/guideline_v1.pdf`
