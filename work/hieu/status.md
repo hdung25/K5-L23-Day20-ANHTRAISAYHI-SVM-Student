@@ -41,10 +41,10 @@ Ghi chú bàn giao mới nhất:
 
 ## CVAT dùng video đã làm mờ
 
-- Task 35: clip_086, 50 frame / 3 track; mở http://localhost:8080/tasks/35/jobs/34.
-- Task 39: clip_226, 50 frame / 6 track; video đã sửa vùng làm mờ che lấn biển. Mở http://localhost:8080/tasks/39/jobs/38. Bản xuất mới ở work/hieu/exports_review/N99_clip_226_hieu.xml.
-- Task 37: clip_357, 50 frame / 11 track; đã sửa ngoài phạm vi Task 2 ở bản clip riêng. Bản xuất mới ở work/hieu/exports_review/N99_clip_357_hieu.xml.
-- Task 32–34 có hậu tố raw_backup; Task 36 và 38 là backup video làm mờ trước. Tiếp tục sửa trên Task 35/37/39, giữ task cũ để đối chiếu.
+- Task 40: clip_086, 50 frame / 3 track; mở http://localhost:8080/tasks/40/jobs/39. Nạp lại đúng bản v0 đã đóng băng lên video làm mờ mới.
+- Task 41: clip_226, 50 frame / 6 track; mở http://localhost:8080/tasks/41/jobs/40. Bản xuất mới ở work/hieu/exports_review/N99_clip_226_hieu.xml.
+- Task 42: clip_357, 50 frame / 11 track; mở http://localhost:8080/tasks/42/jobs/41. Bản xuất mới ở work/hieu/exports_review/N99_clip_357_hieu.xml.
+- Tiếp tục sửa trên Task 40/41/42. Task 35/37/39 đổi tên before_privacy_round2_backup; các task cũ hơn cũng giữ làm backup, không xóa lịch sử.
 - Nguồn video hiện dùng: data/privacy_refined → data/clips_blurred. Đã kiểm định dạng 3/3 clip; việc soi toàn bộ vùng riêng tư vẫn cần kiểm chéo, chưa khẳng định không sót mặt/biển số.
 - Cảnh báo ở bản đầu: 1 ứng viên trên overlap v0, 22 trên clip_226 nháp, 26 trên review Task 2 clip_357. Đây là ứng viên cần soi ảnh, không phải số lỗi QC đã xác nhận; số liệu bản sửa mới nằm bên dưới.
 - Chờ đủ 3 bản overlap v0 trước khi mở chéo; CR và guideline v1 cần ghi đúng xác nhận phân xử thực tế của nhóm trước khi làm số liệu IAA v1, team-gold và kết luận nhóm.
@@ -57,3 +57,12 @@ Ghi chú bàn giao mới nhất:
 - Đã giữ nguyên XML review Task 2 và overlap v0. Chi tiết ảnh đã soi, chỉnh sửa và các điểm chưa kiểm hết: work/hieu/private_review_notes.md.
 - Đồng bộ hoàn tất: commit nội dung d745135, merge 96b3b3c đã push lên cả origin/hiếu và origin/main, giữ 3 ca biên mới của Quân. Nhóm có thể git pull để nhận XML và ghi chú; video vẫn chỉ ở local.
 - Kiểm cuối: 2/2 XML mới đúng video 1.1, 50 frame, ID track duy nhất và frame nằm trong 0–49; không đổi lớp ngoài 5 lớp nhóm chọn. Diff của 3 file overlap v0 / review Task 2 / acceptance report so với bản trước bằng 0.
+
+## Vòng kiểm 66 cảnh báo và riêng tư
+
+- Nhật ký work/hieu/warning_audit_round2.md có đủ 66/66 dòng từ commit e52fb77: 16 motion_observed, 28 revised_draft, 22 pending_convention. Đây là tự review, không phải 66 nhãn QC2 và không tự tính revised_draft là đạt.
+- Sửa polygon mũi tên cuối clip_357 để không bám mép cầu ở f36–37; bổ sung mũi tên còn nhìn thấy tới f41, outside f42. Mũi tên đầu còn một phần ở f8, outside f9. Biển chữ cấm tụ tập còn f15–16, outside f17.
+- Sửa biên trái clip_357 f30–49 theo vạch trắng; đoạn nối f29–30 của bản mới còn ứng viên cần soi. Lane phải clip_226 dừng ở f13 để tránh kéo đường qua mặt bó vỉa; vẫn chờ chốt quy ước dải trắng với CR-H02. Không sửa bó vỉa theo detector nhiễu; 22 ca giữ mở.
+- Sau xuất CVAT mới: clip_226 còn 33 ứng viên; clip_357 có 29 ứng viên vì đã thêm frame vòng đời và dựng lại polygon. Không diễn giải chênh số cảnh báo thành điểm chất lượng hoặc lỗi QC đã xác nhận.
+- Đã sàng lọc 150/150 frame làm mờ qua 15 trang, mở crop gốc ở 18 mốc; thêm 6 vùng bù theo chuyển động và chạy lại cả 3 clip. Xem work/hieu/privacy_review_round2.md. Đây chưa phải kiểm chéo riêng tư độc lập.
+- Đã có guideline_v1_proposed.md gắn 3 nháp CR-H01..03. Không thay guideline chính thức, không ghi giả Coach/nhóm đã duyệt, không mở overlap của người khác. Chưa có file v0 của Huy ở lần kiểm tên file này.

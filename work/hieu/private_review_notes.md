@@ -26,3 +26,11 @@ Trạng thái: **⏸ Hold** cho hai bản clip riêng; đây là bản sửa đ�
 - Không sửa XML overlap v0 của Hiếu và không mở XML overlap của Dũng/Huy.
 - Không tự điền 10 dòng QC-H01..10: đó là kiểm chéo clip_224 của Huy, khác với tự review hai clip này.
 - Chưa đổi guideline chính thức, chưa ghi CR được duyệt và chưa tạo số liệu IAA/team-gold.
+
+## Cập nhật vòng kiểm 66 cảnh báo
+
+- Các con số 44/22 phía trên là bản nguồn e52fb77; bản XML hiện tại có 33/29 ứng viên. Không dùng hai tổng này để tính tỷ lệ lỗi hoặc đánh giá cải thiện khi số frame nhãn đã thay đổi.
+- Nhật ký warning_audit_round2.md ghi từng dòng của tập 66 ban đầu: 16 chuyển động/rời khung có bằng chứng, 28 dẫn tới sửa nháp, 22 ca quy ước bó vỉa còn mở.
+- Clip_357: biển chữ còn tới f16 (outside f17), mũi tên đầu còn một phần f8 (outside f9), hai mũi tên cuối được sửa vùng bám ở f36–37 và còn một phần f41 (outside f42). Biên trái được dò lại trên vạch trắng f30–49; cảnh báo mới ở đoạn nối f29–30 chưa được coi là đạt.
+- Clip_226: dừng lane phải ở f13 theo đề xuất phân biệt sơn trên bó vỉa với sơn làn trên mặt đường. Bó vỉa giữ bản trước vì dò màu thử tạo zíc zắc; không đưa kết quả dò nhiễu vào bản xuất. CR-H02 cần chốt trước v1.
+- Task hiện dùng video làm mờ mới: 40 (086), 41 (226), 42 (357). Chưa chốt v1 hay Release cho hai clip riêng.
