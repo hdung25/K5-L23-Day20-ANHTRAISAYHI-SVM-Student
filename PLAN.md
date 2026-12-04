@@ -83,6 +83,13 @@ py scripts/team_sync.py sync --who <who> --merge -m "xong Task X ..."
 py scripts/team_sync.py run-reports --v0-only   # Task 4: check_tracks v0 + iaa_v0.md
 py scripts/team_sync.py run-reports             # Task 6: scrub + check_tracks + iaa_report.md + gold_report.md
 
+# 3B. Trợ lý kiểm XML nhanh & gợi ý tọa độ lấy mẫu phân tầng QC 2 (đầu/giữa/cuối clip):
+py scripts/qa_helper.py check-xml submission/cvat_export
+py scripts/qa_helper.py sample-qc --xml submission/cvat_export/v1/N99_clip_011_dung.xml --n 10 --prefix QC-Q --append-to work/quan/qc2_quan.csv
+
+# 3C. Dựng submission/present.pdf (5 slide 16:9 tự kiểm tra đủ 5 trang & không còn placeholder):
+py scripts/render_docs.py present
+
 # 4. Kiểm tra toàn bộ hồ sơ trước khi nộp:
 py scripts/team_sync.py verify --code D20-AI20k
 ```
