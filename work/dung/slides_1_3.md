@@ -1,8 +1,8 @@
 # Nháp Slide 1–3 (Phụ trách: Hà Huy Dũng)
 
 ## Slide 1 · Clip được phân & Đánh giá Pre-label
-- Phiên `session_tag`: [...] · 1 overlap (`[...]`) + 6 clip riêng (`[...]`)
-- 4–5 lớp cốt lõi Road v2.0 đã chọn: [...]
+- Nhóm `N99` (ANHTRAISAYHI · L2) · Phiên `b89154a4` (pool 30 clip): 1 overlap (`clip_086`, đêm) + 6 clip riêng (`clip_011`, `clip_052`, `clip_164`, `clip_224`, `clip_226`, `clip_357`)
+- 5 lớp cốt lõi Road v2.0 đã chọn (phủ 7/7 clip): `lane`, `road_curb`, `traffic_light`, `traffic_sign`, `road_arrow`
 - Kết quả `prelabel_report.md` trên clip `[...]`: accept `...%`, edit `...%`, delete `...%`, missed `...` track (trên `...` track đã review)
 - 1–3 ví dụ `missed` tiêu biểu (clip/frame)
 

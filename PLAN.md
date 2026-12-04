@@ -1,6 +1,7 @@
 # Kế hoạch triển khai Day 20 · Xưởng nhãn video Road/SVM
 
-> **Nhóm:** ANHTRAISAYHI · **Level: L2** (2 thành viên: **Hà Huy Dũng** `@hdung25` & **Triệu Hoàng Hiếu** `@<github-cua-hieu>`)
+> **Nhóm:** ANHTRAISAYHI · **Mã nhóm: `N99`** · **Level: L2** · **Phiên: `D20-AI20k` (`session_tag: b89154a4`)**
+> **Thành viên:** **Hà Huy Dũng** (`@hdung25`, bí danh `dung`) & **Triệu Hoàng Hiếu** (`@hieuwewe123`, bí danh `hieu`)
 > **Lưu ý bảo mật (BẮT BUỘC):** Repo này là **Public**. Không commit MSSV, email cá nhân, video clip (`data/clips/`), ảnh lộ mặt/biển số, file `.env` hay link nội bộ. Nếu lớp yêu cầu MSSV, nộp qua kênh riêng của lớp.
 
 ---
@@ -46,16 +47,28 @@ Do nhóm có 2 người, cả hai đều là **Annotator** để đảm bảo c�
 
 | Thành viên | Bí danh XML | Vai Vòng 1 (Task 1–5) | Vai Vòng 2 (Task 6–7) |
 |---|---|---|---|
-| **Hà Huy Dũng** (`@hdung25`) | `dung` | **Guideline Owner + Data/Repo Lead + Annotator 1** | **Annotator 1** (v1 overlap) → **Reviewer chéo** 3 clip của Hiếu + **Chạy script & Tổng hợp nộp bài** |
-| **Triệu Hoàng Hiếu** (`@<hieu>`) | `hieu` | **Pre-label Lead + Edge-case/QA Lead + Annotator 2** | **Annotator 2** (v1 overlap) → **Reviewer chéo** 3 clip của Dũng + **Phân xử `team-gold` & Chốt QC2** |
+| **Hà Huy Dũng** (`@hdung25`) | `dung` | **Guideline Owner + Data/Repo Lead + Annotator 1** (`clip_086`, `clip_011`, `clip_052`, `clip_164`) | **Annotator 1** (v1 `clip_086`) → **Reviewer chéo** `clip_224`, `clip_226`, `clip_357` (27 nhãn QC2) + **Chạy script & Tổng hợp nộp bài** |
+| **Triệu Hoàng Hiếu** (`@hieuwewe123`) | `hieu` | **Pre-label Lead + Edge-case/QA Lead + Annotator 2** (`clip_086`, `clip_224`, `clip_226`, `clip_357`) | **Annotator 2** (v1 `clip_086`) → **Phân xử `team-gold`** + **Reviewer chéo** `clip_011`, `clip_052`, `clip_164` (36 nhãn QC2) |
+
+### Bảng phân clip chính thức của nhóm `N99` (từ `submission/session.md`)
+
+| Vai trò | Clip | Ánh sáng / Đường | Yếu tố chính (`clip_metadata.csv`) | Người gán chính | Người kiểm chéo (Task 6B) |
+|---|---|---|---|---|---|
+| **Overlap** | **`clip_086`** | `night` · đô thị | `lane` (1 track gợi ý) | **Cả Dũng & Hiếu** (độc lập v0 & v1) | **Hiếu** phân xử `team-gold` + 9 nhãn QC2 |
+| Riêng 1 | `clip_011` | `day` · đô thị | `road_arrow / traffic_light` (2 YOLOE) | **Dũng** (`N99_clip_011_dung.xml`) | **Hiếu** (9 nhãn QC2) |
+| Riêng 2 | `clip_052` | `day` · đô thị | `traffic_light` (1 YOLOE) | **Dũng** (`N99_clip_052_dung.xml`) | **Hiếu** (9 nhãn QC2) |
+| Riêng 3 | `clip_164` | `day` · đô thị | `traffic_sign` (1 YOLOE) | **Dũng** (`N99_clip_164_dung.xml`) | **Hiếu** (9 nhãn QC2) |
+| Riêng 4 | `clip_224` | `day` · đô thị | `road_curb` (1 track gợi ý) | **Hiếu** (`N99_clip_224_hieu.xml`) | **Dũng** (9 nhãn QC2) |
+| Riêng 5 | `clip_226` | `day` · đô thị | `road_curb` (1 track gợi ý) | **Hiếu** (`N99_clip_226_hieu.xml`) | **Dũng** (9 nhãn QC2) |
+| Riêng 6 | `clip_357` | `day` · cầu/lối lên cầu | `road_arrow / traffic_sign` (2 YOLOE — **gợi ý Task 2 Pre-label**) | **Hiếu** (`N99_clip_357_hieu.xml`) | **Dũng** (9 nhãn QC2) |
+| Stretch *(tùy chọn)* | `clip_084`, `clip_158` | `night` · đô thị | `traffic_light / traffic_sign` | Không tính điểm | Không đưa vào mẫu QC2 |
 
 ### Quy ước đặt tên file XML (BẮT BUỘC giữ nguyên bí danh ở cả v0 và v1)
-Thay `<TEAM>` bằng mã nhóm Coach cấp (ví dụ `N03`), `<CLIP>` bằng mã clip (ví dụ `clip_07`):
-- Overlap clip v0: `submission/cvat_export/v0/<TEAM>_<CLIP>_dung.xml` và `<TEAM>_<CLIP>_hieu.xml`
-- Overlap clip v1 (độc lập, xuất **trước** khi phân xử): `submission/cvat_export/v1/<TEAM>_<CLIP>_dung.xml` và `<TEAM>_<CLIP>_hieu.xml`
-- Overlap clip `team-gold`: `submission/cvat_export/v1/<TEAM>_<CLIP>_team-gold.xml`
-- 3 clip riêng của Dũng: `submission/cvat_export/v1/<TEAM>_<CLIP_1..3>_dung.xml`
-- 3 clip riêng của Hiếu: `submission/cvat_export/v1/<TEAM>_<CLIP_4..6>_hieu.xml`
+- Overlap clip v0: `submission/cvat_export/v0/N99_clip_086_dung.xml` và `N99_clip_086_hieu.xml`
+- Overlap clip v1 (độc lập, xuất **trước** khi phân xử): `submission/cvat_export/v1/N99_clip_086_dung.xml` và `N99_clip_086_hieu.xml`
+- Overlap clip `team-gold`: `submission/cvat_export/v1/N99_clip_086_team-gold.xml`
+- 3 clip riêng của Dũng: `N99_clip_011_dung.xml`, `N99_clip_052_dung.xml`, `N99_clip_164_dung.xml` (trong `v1/`)
+- 3 clip riêng của Hiếu: `N99_clip_224_hieu.xml`, `N99_clip_226_hieu.xml`, `N99_clip_357_hieu.xml` (trong `v1/`)
 - Luôn export định dạng **CVAT for video 1.1**, tắt **Save images**, đủ **50 frame/clip**.
 
 ---
