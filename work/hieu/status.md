@@ -4,16 +4,47 @@
 > **Clip của Hiếu:** Overlap **`clip_086`** (v0 & v1 độc lập) + 2 clip riêng **`clip_226`** (`road_curb`), **`clip_357`** (`road_arrow / traffic_sign`, 2 YOLOE — dùng làm **Task 2 Pre-label**)
 > **Kiểm chéo Task 6B:** **`clip_224`** của Huy (10 nhãn QC2 → `work/hieu/qc2_hieu.csv`, mã `QC-H01..10`)
 
-- [ ] Pull repo & chạy `py check_setup.py` + `py scripts/selftest.py`
+- [x] Pull repo & chạy `py check_setup.py` + `py scripts/selftest.py`
 - [ ] Đọc `submission/guideline_v0.pdf` (5 lớp: `lane`, `road_curb`, `traffic_light`, `traffic_sign`, `road_arrow`)
-- [ ] Task 2 (Pre-label · Chủ trì): Review tối đa 10 track trên `clip_357` → lưu `submission/prelabel/N99_clip_357_model.xml` & `N99_clip_357_review.xml` + ghi `--reviewed-ids` và 1–3 ví dụ `missed` bên dưới rồi `sync`
+- [x] Task 2 (Pre-label · Chủ trì): Review tối đa 10 track trên `clip_357` → lưu `submission/prelabel/N99_clip_357_model.xml` & `N99_clip_357_review.xml` + ghi `--reviewed-ids` và 1–3 ví dụ `missed` bên dưới rồi `sync`
 - [ ] Task 3: Gán độc lập `clip_086` (50 frame, Track mode) → `submission/cvat_export/v0/N99_clip_086_hieu.xml` + gán `clip_226`, `clip_357`
 - [ ] Task 4: Cùng Dũng, Huy, Quân soi 3 ca bất đồng trên `clip_086` từ `work/iaa_v0.md`
-- [ ] Task 5: Đóng góp ca biên vào `work/hieu/edge_cases_hieu.csv` (`EC-H01..`)
+- [x] Task 5: Đóng góp ca biên vào `work/hieu/edge_cases_hieu.csv` (`EC-H01..`)
 - [ ] Task 6A: Sửa độc lập `clip_086` theo Guideline v1 → `v1/N99_clip_086_hieu.xml` + xuất `v1/N99_clip_226_hieu.xml`, `v1/N99_clip_357_hieu.xml`
 - [ ] Task 6B: Kiểm chéo `clip_224` của Huy (10 nhãn trải đều đầu/giữa/cuối → `work/hieu/qc2_hieu.csv`)
 - [ ] Task 7: Nháp Slide 3 (`work/hieu/slide_3.md` — IAA v0 → v1) + điền `work/hieu/exit_hieu.md`
 - [ ] Nộp bài: Kiểm tra fork Public → tự nộp link fork trên LMS
 
 Ghi chú bàn giao mới nhất:
-- (Khi xong Task 2, ghi `--reviewed-ids` và 1–3 ví dụ `missed` tại đây rồi chạy `py scripts/team_sync.py sync --who hieu --merge -m "xong Task 2 pre-label"`)
+- Task 2: `--reviewed-ids 0,1,2,3,4,5,6,7,8,9`. Biển giới hạn 10 tấn bị sót tại clip_357 f0–5, track #7 trong XML review. Ba đường lane dựng lại được script đếm thêm vào missed; không phải 4 vật thể mới hoàn toàn.
+- Không dùng `team_sync.py sync` trên nhánh `hiếu` vì script push cố định main. Bàn giao bằng commit/push nhánh riêng.
+
+## Chuẩn bị trên máy Hiếu · 2026-12-04
+
+- Nhánh làm việc: `hiếu`; đã cập nhật từ `origin/main` tới commit `515f447`.
+- Đã chạy lại setup và selftest sau cập nhật: cả 2 lệnh thoát mã 0; 5 CLI trong selftest đạt.
+- Đã đọc bản nguồn guideline tại `work/dung/guideline_v0.md`; chưa đánh dấu đã đọc PDF.
+- Đã nhận `data/pool.txt` (30 clip), 3 video của Hiếu và XML pre-label `clip_357`/`clip_226`; xem tiến độ cập nhật bên dưới.
+- Lưu ý kỹ thuật cho Dũng: `scripts/team_sync.py` hiện push cố định `origin main`; không đẩy commit của nhánh `hiếu`. Chưa chạy sync hoặc push.
+- Chưa mở nhãn overlap của annotator khác.
+
+## Tiến độ thực tế sau cập nhật 410b1bd · 2026-12-04
+
+- Có hỗ trợ AI theo xác nhận của Hiếu trong chat; không trình bày đây là toàn bộ thao tác gán bằng tay của sinh viên. Được phép dùng môi trường AI local riêng; svmlab và dependency của repo giữ nguyên.
+- Task 2: đã import 12 track gốc, review ID 0–9, xuất XML review 8 track từ CVAT Task 32; giữ hình học gốc của ID 10–11 (export đổi thành 5–6). Báo cáo thật: accept 1/10, edit 1/10, delete 8/10, missed 4; gồm 3 đường dựng lại và 1 biển 10 tấn mới. Còn 26 ứng viên check_tracks cần kiểm ở bản cuối.
+- Overlap v0: đã xuất submission/cvat_export/v0/N99_clip_086_hieu.xml từ Task 33, đủ 50 frame, 3 track (2 lane, 1 traffic_sign); còn 1 ứng viên QCV-24 ở f21–f29. Không mở XML overlap của Dũng/Huy; chưa chạy IAA.
+- Clip_226: đã nhập pre-label 1 track vào Task 34 và tạo bản gán đầu 5 track (2 lane, 2 road_curb, 1 traffic_sign). Đây là bản nháp theo v0, chưa phải bản cuối v1.
+- Làm mờ: xử lý 150 frame trên 3 clip bằng detector local, bù vùng theo chuyển động và khoanh thủ công. File ở data/clips_blurred/; 10 giây, 5 fps, 50 frame, 1280x720, không audio. Không commit video/ảnh. Các bản data/privacy_draft và data/privacy_ai là thử nghiệm cũ, không dùng để gán.
+- Đã ghi 5 ca quan sát thật vào work/hieu/edge_cases_hieu.csv; 1 ca còn pending, không tự tạo phản hồi/duyệt CR.
+- Kiểm thử repo: 107 unit test đạt. Chưa có guideline v1/CR đã duyệt, đủ 3 XML overlap v0/v1 hoặc gold/QC2 để điền Slide 3, kết luận và exit ticket theo số liệu cuối.
+- Đồng bộ: script team_sync vẫn push cố định origin main; không dùng sync trên nhánh hiếu. Các thay đổi sẽ được bàn giao ở nhánh riêng, tránh đẩy nhầm main.
+
+## CVAT dùng video đã làm mờ
+
+- Task 35: clip_086, 50 frame / 3 track; mở http://localhost:8080/tasks/35/jobs/34.
+- Task 36: clip_226, 50 frame / 5 track; bản xuất thật nháp v0 ở work/hieu/exports_v0/N99_clip_226_hieu.xml. Chưa nộp vào v1.
+- Task 37: clip_357, 50 frame / 8 track; đã nạp bản review Task 2.
+- Task 32–34 đổi tên có hậu tố raw_backup để giữ lịch sử; tiếp tục sửa trên Task 35–37.
+- Nguồn video hiện dùng: data/privacy_refined → data/clips_blurred. Đã kiểm định dạng 3/3 clip; việc soi toàn bộ vùng riêng tư vẫn cần kiểm chéo, chưa khẳng định không sót mặt/biển số.
+- Cảnh báo tự động hiện có: 1 ứng viên trên overlap v0, 22 trên clip_226 nháp, 26 trên review clip_357. Đây là ứng viên cần soi ảnh, không phải số lỗi QC đã xác nhận.
+- Chờ đủ 3 bản overlap v0 và cho phép mở chéo, CR được Coach duyệt cùng guideline v1 trước khi làm số liệu IAA v1, team-gold và kết luận nhóm.
