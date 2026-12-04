@@ -17,7 +17,7 @@
 
 Ghi chú bàn giao mới nhất:
 - Task 2: `--reviewed-ids 0,1,2,3,4,5,6,7,8,9`. Biển giới hạn 10 tấn bị sót tại clip_357 f0–5, track #7 trong XML review. Ba đường lane dựng lại được script đếm thêm vào missed; không phải 4 vật thể mới hoàn toàn.
-- Không dùng `team_sync.py sync` trên nhánh `hiếu` vì script push cố định main. Bàn giao bằng commit/push nhánh riêng.
+- Không dùng `team_sync.py sync` trên nhánh `hiếu` vì script push cố định main. Đã commit trên nhánh riêng, merge cập nhật Quân và push trực tiếp HEAD vào main sau kiểm tra.
 
 ## Chuẩn bị trên máy Hiếu · 2026-12-04
 
@@ -55,3 +55,5 @@ Ghi chú bàn giao mới nhất:
 - Clip_357: bỏ 1 track mũi tên sai, thêm 2 biển cảnh báo và 2 mũi tên thật; tổng 11 track. Clip_226: thêm 1 biển cấm đỗ, sửa góc bó vỉa; tổng 6 track.
 - Hai bản XML đã xuất từ CVAT thật, đủ 50/50 frame; giữ ở exports_review, chưa tự đổi thành v1 khi guideline chưa chốt. Báo cáo check_tracks mới: 44 ứng viên ở clip_226 và 22 ở clip_357, chưa phải số lỗi QC2.
 - Đã giữ nguyên XML review Task 2 và overlap v0. Chi tiết ảnh đã soi, chỉnh sửa và các điểm chưa kiểm hết: work/hieu/private_review_notes.md.
+- Đồng bộ hoàn tất: commit nội dung d745135, merge 96b3b3c đã push lên cả origin/hiếu và origin/main, giữ 3 ca biên mới của Quân. Nhóm có thể git pull để nhận XML và ghi chú; video vẫn chỉ ở local.
+- Kiểm cuối: 2/2 XML mới đúng video 1.1, 50 frame, ID track duy nhất và frame nằm trong 0–49; không đổi lớp ngoài 5 lớp nhóm chọn. Diff của 3 file overlap v0 / review Task 2 / acceptance report so với bản trước bằng 0.
