@@ -6,6 +6,7 @@ Broad body/traffic masks from the initial draft are deliberately not used.
 from pathlib import Path
 import hashlib
 import json
+import sys
 import xml.etree.ElementTree as ET
 import cv2
 import numpy as np
@@ -38,6 +39,8 @@ def main():
     face=cv2.FaceDetectorYN.create(str(MODELS/'face_detection_yunet_2023mar.onnx'),'',(1280,720),.30,.3,5000)
     plates=cv2.dnn.readNetFromONNX(str(MODELS/'license_plate.onnx'))
     manifest={'status':'processed_with_visual_QA_pending','method':'YuNet + plate detector; 2-frame bidirectional optical flow; compact manual backup patches','clips':{}}
+    if (OUT/'manifest.json').exists():
+        manifest['clips']=json.loads((OUT/'manifest.json').read_text(encoding='utf-8')).get('clips',{})
     manual={
         'clip_086':[
             {'span':[0,49],'keys':{0:[610,480,675,518],49:[610,465,680,505]}},
@@ -54,11 +57,11 @@ def main():
             {'span':[0,49],'keys':{0:[260,525,305,568],5:[485,475,535,522],10:[585,460,635,510],20:[620,450,670,502],30:[625,450,675,502],40:[655,455,705,510],49:[730,460,785,515]}},
         ],
     }
-    for clip in ['clip_086','clip_226','clip_357']:
+    for clip in (sys.argv[1:] or ['clip_086','clip_226','clip_357']):
         protect_file={
             'clip_086':ROOT/'submission/cvat_export/v0/N99_clip_086_hieu.xml',
-            'clip_226':ROOT/'work/hieu/prelabel_clip_226_model.xml',
-            'clip_357':ROOT/'submission/prelabel/N99_clip_357_review.xml',
+            'clip_226':ROOT/'data/private_refined/N99_clip_226_hieu.xml',
+            'clip_357':ROOT/'data/private_refined/N99_clip_357_hieu.xml',
         }[clip]
         protected={f:[] for f in range(50)}
         for track in ET.parse(protect_file).getroot().findall('track'):
@@ -107,6 +110,11 @@ def main():
                 # This suppresses detector false positives on sign lettering.
                 if any(a<=cx<=c and b<=cy<=d for a,b,c,d in protected[f]):continue
                 if x2>x1 and y2>y1:result[y1:y2,x1:x2]=cv2.GaussianBlur(im[y1:y2,x1:x2],(0,0),30)
+            # A propagated false positive can overlap a sign although its center
+            # lies outside it. Restore only the reviewed, visible sign rectangle.
+            for a,b,c,d in protected[f]:
+                x1,y1,x2,y2=max(0,int(a)),max(0,int(b)),min(1280,int(c)+1),min(720,int(d)+1)
+                result[y1:y2,x1:x2]=im[y1:y2,x1:x2]
             writer.write(result);cv2.imwrite(str(fd/f'{f:03d}.jpg'),result)
         writer.release()
         manifest['clips'][clip]={'frame_count':50,'regions':regions,'source_sha256':hashlib.sha256((ROOT/'data/clips'/f'{clip}.mp4').read_bytes()).hexdigest()}

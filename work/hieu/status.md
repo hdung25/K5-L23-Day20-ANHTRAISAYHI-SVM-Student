@@ -42,9 +42,16 @@ Ghi chú bàn giao mới nhất:
 ## CVAT dùng video đã làm mờ
 
 - Task 35: clip_086, 50 frame / 3 track; mở http://localhost:8080/tasks/35/jobs/34.
-- Task 36: clip_226, 50 frame / 5 track; bản xuất thật nháp v0 ở work/hieu/exports_v0/N99_clip_226_hieu.xml. Chưa nộp vào v1.
-- Task 37: clip_357, 50 frame / 8 track; đã nạp bản review Task 2.
-- Task 32–34 đổi tên có hậu tố raw_backup để giữ lịch sử; tiếp tục sửa trên Task 35–37.
+- Task 39: clip_226, 50 frame / 6 track; video đã sửa vùng làm mờ che lấn biển. Mở http://localhost:8080/tasks/39/jobs/38. Bản xuất mới ở work/hieu/exports_review/N99_clip_226_hieu.xml.
+- Task 37: clip_357, 50 frame / 11 track; đã sửa ngoài phạm vi Task 2 ở bản clip riêng. Bản xuất mới ở work/hieu/exports_review/N99_clip_357_hieu.xml.
+- Task 32–34 có hậu tố raw_backup; Task 36 và 38 là backup video làm mờ trước. Tiếp tục sửa trên Task 35/37/39, giữ task cũ để đối chiếu.
 - Nguồn video hiện dùng: data/privacy_refined → data/clips_blurred. Đã kiểm định dạng 3/3 clip; việc soi toàn bộ vùng riêng tư vẫn cần kiểm chéo, chưa khẳng định không sót mặt/biển số.
-- Cảnh báo tự động hiện có: 1 ứng viên trên overlap v0, 22 trên clip_226 nháp, 26 trên review clip_357. Đây là ứng viên cần soi ảnh, không phải số lỗi QC đã xác nhận.
-- Chờ đủ 3 bản overlap v0 và cho phép mở chéo, CR được Coach duyệt cùng guideline v1 trước khi làm số liệu IAA v1, team-gold và kết luận nhóm.
+- Cảnh báo ở bản đầu: 1 ứng viên trên overlap v0, 22 trên clip_226 nháp, 26 trên review Task 2 clip_357. Đây là ứng viên cần soi ảnh, không phải số lỗi QC đã xác nhận; số liệu bản sửa mới nằm bên dưới.
+- Chờ đủ 3 bản overlap v0 trước khi mở chéo; CR và guideline v1 cần ghi đúng xác nhận phân xử thực tế của nhóm trước khi làm số liệu IAA v1, team-gold và kết luận nhóm.
+
+## Vòng sửa clip riêng tiếp theo
+
+- Theo trao đổi mới: nhóm tự phân xử quy tắc khi không nhận được phản hồi Coach; không ghi giả xác nhận Coach. Đã soạn 3 nháp CR ở work/hieu/cr_proposals.md để chủ trì gộp và nhóm chốt.
+- Clip_357: bỏ 1 track mũi tên sai, thêm 2 biển cảnh báo và 2 mũi tên thật; tổng 11 track. Clip_226: thêm 1 biển cấm đỗ, sửa góc bó vỉa; tổng 6 track.
+- Hai bản XML đã xuất từ CVAT thật, đủ 50/50 frame; giữ ở exports_review, chưa tự đổi thành v1 khi guideline chưa chốt. Báo cáo check_tracks mới: 44 ứng viên ở clip_226 và 22 ở clip_357, chưa phải số lỗi QC2.
+- Đã giữ nguyên XML review Task 2 và overlap v0. Chi tiết ảnh đã soi, chỉnh sửa và các điểm chưa kiểm hết: work/hieu/private_review_notes.md.
