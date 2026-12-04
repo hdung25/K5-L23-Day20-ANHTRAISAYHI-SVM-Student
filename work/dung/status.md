@@ -1,20 +1,21 @@
 # Trạng thái làm việc · Hà Huy Dũng (`dung` · `@hdung25`)
 
+> **Vai trò (nhóm 4 người `N99` · `D20-AI20k`):** Guideline Owner + Data/Repo Lead + Annotator 1
+> **Clip của Dũng:** Overlap **`clip_086`** (v0 & v1 độc lập) + 2 clip riêng **`clip_011`**, **`clip_052`** · Kiểm chéo Task 6B: **`clip_226`** (10 nhãn QC2)
+
 - [x] Clone repo & chạy `check_setup.py` + `scripts/selftest.py` (xanh)
-- [x] Khởi tạo `PLAN.md`, `TEAM.md` (Level L2, `N99`, `hdung25` & `hieuwewe123`), `submission/`, `work/` và `scripts/team_sync.py`
-- [x] Mời `hieuwewe123` làm Collaborator trên GitHub repo
-- [x] Bước 0: Nhập `submission/clip_metadata.csv` (30 clip) & chạy `session assign --team N99 --code D20-AI20k` → tạo `submission/session.md`
-- [x] Task 1: Chốt 5 lớp cốt lõi (`lane`, `road_curb`, `traffic_light`, `traffic_sign`, `road_arrow`) & xuất `submission/guideline_v0.pdf` (đúng 1 trang)
-- [ ] Task 2: Chạy `prelabel_acceptance` trên XML của Hiếu (`clip_357` hoặc clip có pre-label) → `submission/prelabel_report.md`
-- [ ] Task 3: Gán độc lập overlap `clip_086` → `submission/cvat_export/v0/N99_clip_086_dung.xml` + `check_tracks` + gán 3 clip riêng (`clip_011`, `clip_052`, `clip_164`)
-- [ ] Task 4: Chạy `py scripts/team_sync.py run-reports --v0-only` → cùng Hiếu soi 3 ca bất đồng trên `clip_086`
-- [ ] Task 5: Gửi ≥ 3 CR tới Coach → cập nhật `cr_form.csv`, `changelog.md`, xuất `submission/guideline_v1.pdf`
-- [ ] Task 6A: Gán độc lập overlap `clip_086` v1 (`v1/N99_clip_086_dung.xml`) + xong `clip_011`, `clip_052`, `clip_164` → chạy `iaa_video` 2 vòng
-- [ ] Task 6B: Reviewer chéo `clip_224`, `clip_226`, `clip_357` của Hiếu (27 nhãn vào `work/dung/qc2_dung.csv`) → `merge` → `run-reports` (`scrub` + `gold_compare`) → viết `decision.md`
-- [ ] Task 7: Slide 1–3 + xuất `submission/present.pdf` + điền `work/dung/exit_dung.md`
+- [x] Khởi tạo `PLAN.md`, `TEAM.md`, `submission/`, `work/` & `scripts/team_sync.py` (nâng cấp đội hình 4 người)
+- [x] Mời đủ 3 thành viên (`hieuwewe123`, `MHuy21`, `phamminhquan1101`) làm Collaborator
+- [x] Bước 0: Nhập `submission/clip_metadata.csv` & xuất `submission/session.md` (`N99`, `b89154a4`)
+- [x] Task 1: Chốt 5 lớp cốt lõi & xuất `submission/guideline_v0.pdf` (đúng 1 trang)
+- [ ] Task 2: Chạy `prelabel_acceptance` trên 2 XML `clip_357` của Hiếu → `submission/prelabel_report.md`
+- [ ] Task 3: Gán độc lập `clip_086` → `v0/N99_clip_086_dung.xml` + gán `clip_011`, `clip_052`
+- [ ] Task 4: Chạy `py scripts/team_sync.py run-reports --v0-only` (3 annotator: `dung`, `hieu`, `huy`)
+- [ ] Task 5: Gửi ≥ 3–4 CR (do Huy soạn) tới Coach → cập nhật `cr_form.csv`, `changelog.md`, xuất `submission/guideline_v1.pdf`
+- [ ] Task 6A: Gán độc lập `clip_086` v1 (`v1/N99_clip_086_dung.xml`) + xong `clip_011`, `clip_052` → `iaa_report.md`
+- [ ] Task 6B: Kiểm chéo `clip_226` (10 nhãn → `work/dung/qc2_dung.csv`) → `merge` → `run-reports` (`gold_report.md`) → `decision.md`
+- [ ] Task 7: Slide 1–2 (`work/dung/slides_1_2.md`) + tổng hợp `submission/present.pdf` + `work/dung/exit_dung.md`
 - [ ] Nộp bài: `py scripts/team_sync.py verify --code D20-AI20k` xanh → push `main` → nộp link trên LMS
 
-Ghi chú bàn giao mới nhất cho Hiếu (`@hieuwewe123`):
-- Đã chốt mã nhóm **`N99`** (phiên `D20-AI20k`, `session_tag: b89154a4`), cập nhật `TEAM.md`, `submission/session.md`, `submission/clip_metadata.csv`, và xuất xong **`submission/guideline_v0.pdf`** (1 trang, 5 lớp: `lane`, `road_curb`, `traffic_light`, `traffic_sign`, `road_arrow`).
-- **Clip của Hiếu:** Overlap **`clip_086`** (gán độc lập `N99_clip_086_hieu.xml`) + 3 clip riêng **`clip_224`**, **`clip_226`**, **`clip_357`** (gợi ý dùng `clip_357` có 2 track YOLOE-26s-seg để làm Task 2 Pre-label!).
-- Anh accept invite repo, `git pull` rồi làm song song ngay Task 1 (gán thử 3 frame `clip_086` + ghi ≥ 3 dòng `work/hieu/edge_cases_hieu.csv`) và Task 2 (review pre-label), xong chạy `py scripts/team_sync.py sync --who hieu --merge -m "..."` nhé!
+Ghi chú bàn giao mới nhất:
+- Đã cập nhật kế hoạch & công cụ đồng bộ song song cho cả 4 thành viên (`dung`, `hieu`, `huy`, `quan`). Mọi người `git pull` rồi chạy `py scripts/team_sync.py status` để xem clip & việc của mình ngay nhé!
