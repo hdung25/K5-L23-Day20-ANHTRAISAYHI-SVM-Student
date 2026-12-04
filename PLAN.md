@@ -1,6 +1,6 @@
 # Kế hoạch triển khai Day 20 · Xưởng nhãn video Road/SVM
 
-> **Nhóm:** ANHTRAISAYHI (2 thành viên: **Hà Huy Dũng** `@hdung25` & **Triệu Hoàng Hiếu** `@<github-cua-hieu>`)
+> **Nhóm:** ANHTRAISAYHI · **Level: L2** (2 thành viên: **Hà Huy Dũng** `@hdung25` & **Triệu Hoàng Hiếu** `@<github-cua-hieu>`)
 > **Lưu ý bảo mật (BẮT BUỘC):** Repo này là **Public**. Không commit MSSV, email cá nhân, video clip (`data/clips/`), ảnh lộ mặt/biển số, file `.env` hay link nội bộ. Nếu lớp yêu cầu MSSV, nộp qua kênh riêng của lớp.
 
 ---
@@ -33,7 +33,7 @@ Xây dựng quy trình gán nhãn video Road v2.0 hoàn chỉnh (chỉ gán **4�
 |---|---|---|---|
 | Clone repo & chạy `check_setup.py` + `scripts/selftest.py` | Dũng & Hiếu | Dũng: Xong (`Selftest xanh`) / Hiếu: Cần chạy | Windows dùng `py` |
 | Cấp quyền Collaborator (Write) cho Hiếu trên fork repo | Dũng | Cần làm | Settings → Collaborators |
-| Điền GitHub username của Hiếu, Level (`L2`/`L3`), Mã nhóm (`Nxx`) vào `TEAM.md` | Dũng & Hiếu | Chờ thông tin Coach | Xác nhận làm chế độ **nhóm** (1 overlap + 6 clip riêng) |
+| Điền GitHub username của Hiếu & Mã nhóm (`Nxx`) vào `TEAM.md` | Dũng & Hiếu | Level `L2` đã điền; chờ Mã nhóm & GitHub Hiếu | Chế độ **nhóm** (1 overlap + 6 clip riêng) |
 | Tải pool clip vào `data/clips/` và `data/pool.txt` từ Coach | Dũng & Hiếu | Chờ Coach phát | Không commit `data/clips/` |
 | Tạo Project CVAT & dán `cvat/labels.json` (Project → Labels → Raw) | Dũng | Chuẩn bị trước, **chưa tạo task clip** | Bật F2 → Workspace → Always show object details |
 | Cấu hình Git email `noreply` cho repo | Dũng & Hiếu | Khuyến nghị | Theo `SUBMISSION.md` mục 4 |
@@ -57,6 +57,41 @@ Thay `<TEAM>` bằng mã nhóm Coach cấp (ví dụ `N03`), `<CLIP>` bằng mã
 - 3 clip riêng của Dũng: `submission/cvat_export/v1/<TEAM>_<CLIP_1..3>_dung.xml`
 - 3 clip riêng của Hiếu: `submission/cvat_export/v1/<TEAM>_<CLIP_4..6>_hieu.xml`
 - Luôn export định dạng **CVAT for video 1.1**, tắt **Save images**, đủ **50 frame/clip**.
+
+---
+
+## 3B. Cơ chế làm việc song song & đồng bộ liên tục (0% merge conflict)
+
+Để Dũng và Hiếu **làm cùng lúc và cập nhật liên tục mà không đè file nhau**, mọi file dùng chung đều được tách riêng theo chủ sở hữu trong `work/` và tự gộp sang `submission/` bằng `scripts/team_sync.py`:
+
+| Thư mục / Tệp | Chỉ **Dũng** sửa | Chỉ **Hiếu** sửa | Gộp tự động sang `submission/` |
+|---|---|---|---|
+| Tiến độ & bàn giao | `work/dung/status.md` | `work/hieu/status.md` | Xem chung bằng `team_sync.py status` |
+| Edge cases (≥ 5 ca) | `work/dung/edge_cases_dung.csv` (mã `EC-D01..`) | `work/hieu/edge_cases_hieu.csv` (mã `EC-H01..`) | `submission/edge_cases.csv` |
+| Phiếu QC 2 (≥ 60 nhãn) | `work/dung/qc2_dung.csv` (27 nhãn, mã `QC-D01..`) | `work/hieu/qc2_hieu.csv` (36 nhãn, mã `QC-H01..`) | `submission/qc2_sheet.csv` |
+| Exit ticket & Retro | `work/dung/exit_dung.md` | `work/hieu/exit_hieu.md` | `submission/exit_ticket_retro.md` |
+| Nháp Guideline & Slide | `work/dung/guideline_v0.md`, `slides_1_3.md` | `work/hieu/slides_4_5.md` | Xuất PDF vào `submission/` |
+| XML CVAT | `v0/*_dung.xml`, `v1/*_dung.xml` | `prelabel/*.xml`, `v0/*_hieu.xml`, `v1/*_hieu.xml`, `v1/*_team-gold.xml` | Đúng cấu trúc `submission/` |
+
+### Quy trình đồng bộ mỗi 15–20 phút (hoặc sau mỗi Task)
+
+```powershell
+# Xem nhanh tiến độ của cả 2 người + clip được phân + tệp còn thiếu:
+py scripts/team_sync.py status
+
+# DŨNG đồng bộ lên GitHub (tự pull --rebase, gộp CSV nếu có --merge, chặn file cấm, commit & push):
+py scripts/team_sync.py sync --who dung --merge -m "xong Task X ..."
+
+# HIẾU đồng bộ lên GitHub (chỉ stage file thuộc quyền Hiếu → không bao giờ conflict với Dũng):
+py scripts/team_sync.py sync --who hieu --merge -m "xong Task X ..."
+
+# Chạy toàn bộ báo cáo từ XML thật (scrub + check_tracks + iaa_video + gold_compare):
+py scripts/team_sync.py run-reports --v0-only   # dùng ở Task 4
+py scripts/team_sync.py run-reports             # dùng ở Task 6 khi có v1 & team-gold
+
+# Kiểm tra gói nộp cuối buổi:
+py scripts/team_sync.py verify --code <MA_PHIEN>
+```
 
 ---
 

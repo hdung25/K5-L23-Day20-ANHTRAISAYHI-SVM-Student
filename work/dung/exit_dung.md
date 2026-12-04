@@ -1,0 +1,8 @@
+### @hdung25 (Hà Huy Dũng)
+
+1. Chỉ số đồng thuận nào thay đổi rõ nhất từ v0 sang v1? Ghi cả hai giá trị.
+   - [Điền số liệu thật từ `submission/iaa_report.md`]
+2. Quy tắc hoặc ca biên nào khó xử lý nhất? Ghi Rule ID hoặc CR ID và một clip/frame minh họa.
+   - [Điền Rule ID / CR ID + clip/frame thật]
+3. Nhóm quyết định Release, Hold hay Rework? Dẫn cỡ mẫu và số liệu QC giải thích quyết định.
+   - [Điền quyết định + cỡ mẫu + tỷ lệ lỗi chính/nặng từ `submission/gold_report.md`]
