@@ -2,8 +2,9 @@
 
 - [x] Clone repo & chạy `check_setup.py` + `scripts/selftest.py` (xanh)
 - [x] Khởi tạo `PLAN.md`, `TEAM.md` (Level L2), `submission/`, `work/` và `scripts/team_sync.py`
+- [x] Nhập `submission/clip_metadata.csv` (30 clip: 21 day, 2 dusk, 7 night) & xác định overlap clip phiên `D20-AI20k` là **`clip_086`** (`night`, `lane`)
 - [ ] Cấp quyền Collaborator cho Hiếu trên GitHub repo
-- [ ] Bước 0: Nhận mã phiên, chạy `session assign` → push `submission/session.md`
+- [ ] Bước 0: Xác nhận mã nhóm (`--team`) + `data/pool.txt` & `data/clips/`, chạy `session assign` → push `submission/session.md`
 - [ ] Task 1: Chốt 4–5 lớp & xuất `submission/guideline_v0.pdf` (≤ 1 trang)
 - [ ] Task 2: Chạy `prelabel_acceptance` trên XML của Hiếu → `submission/prelabel_report.md`
 - [ ] Task 3: Gán độc lập overlap clip (`v0/..._dung.xml`) + chạy `check_tracks` + gán Clip riêng 1–3
