@@ -1,0 +1,46 @@
+# Kiểm track tự động: N99_clip_052_dung.xml
+
+6 track, 66 track-frame, 50 frame.
+
+Đây là **ứng viên**, chưa phải lỗi: reviewer mở CVAT xác nhận từng dòng rồi mới ghi vào Phiếu QC 2.
+
+| Mã | Mức | Số ứng viên |
+|---|---|---|
+| QCV-21 | chính | 9 |
+| QCV-22 | chính | 2 |
+| QCV-23 | nhẹ | 0 |
+| QCV-24 | chính | 19 |
+
+| Mã | Mức | Track | Lớp | Frame | Chi tiết |
+|---|---|---|---|---|---|
+| QCV-21 | chính | #0 | traffic_light | f18 | hộp nhảy 60 px (IoU < 0,1) từ f17 sang f18: nghi gộp hai vật thể một ID |
+| QCV-21 | chính | #0 | traffic_light | f40 | hộp nhảy 31 px (IoU < 0,1) từ f39 sang f40: nghi gộp hai vật thể một ID |
+| QCV-21 | chính | #0 | traffic_light | f42 | hộp nhảy 50 px (IoU < 0,1) từ f41 sang f42: nghi gộp hai vật thể một ID |
+| QCV-21 | chính | #3 | traffic_light | f41 | hộp nhảy 45 px (IoU < 0,1) từ f40 sang f41: nghi gộp hai vật thể một ID |
+| QCV-21 | chính | #3 | traffic_light | f42 | hộp nhảy 62 px (IoU < 0,1) từ f41 sang f42: nghi gộp hai vật thể một ID |
+| QCV-21 | chính | #4 | traffic_sign | f22 | hộp nhảy 27 px (IoU < 0,1) từ f21 sang f22: nghi gộp hai vật thể một ID |
+| QCV-21 | chính | #5 | traffic_light | f37 | hộp nhảy 16 px (IoU < 0,1) từ f36 sang f37: nghi gộp hai vật thể một ID |
+| QCV-21 | chính | #5 | traffic_light | f40 | hộp nhảy 35 px (IoU < 0,1) từ f39 sang f40: nghi gộp hai vật thể một ID |
+| QCV-21 | chính | #5 | traffic_light | f41 | hộp nhảy 39 px (IoU < 0,1) từ f40 sang f41: nghi gộp hai vật thể một ID |
+| QCV-22 | chính | #0 | traffic_light | f18 | color có 4 lần nghi nhấp nháy tại f18, f19, f35, f41 (ngưỡng < 3 frame) |
+| QCV-22 | chính | #2 | traffic_light | f42 | color có 1 lần nghi nhấp nháy tại f42 (ngưỡng < 3 frame) |
+| QCV-24 | chính | #0 | traffic_light | f11 | track vắng f11–f12 rồi quay lại, không đánh occluded: nếu bị che thì giữ track và bật occluded |
+| QCV-24 | chính | #0 | traffic_light | f14 | track vắng f14–f14 rồi quay lại, không đánh occluded: nếu bị che thì giữ track và bật occluded |
+| QCV-24 | chính | #0 | traffic_light | f16 | track vắng f16–f16 rồi quay lại, không đánh occluded: nếu bị che thì giữ track và bật occluded |
+| QCV-24 | chính | #0 | traffic_light | f20 | track vắng f20–f21 rồi quay lại, không đánh occluded: nếu bị che thì giữ track và bật occluded |
+| QCV-24 | chính | #0 | traffic_light | f24 | track vắng f24–f25 rồi quay lại, không đánh occluded: nếu bị che thì giữ track và bật occluded |
+| QCV-24 | chính | #0 | traffic_light | f27 | track vắng f27–f27 rồi quay lại, không đánh occluded: nếu bị che thì giữ track và bật occluded |
+| QCV-24 | chính | #0 | traffic_light | f33 | track vắng f33–f33 rồi quay lại, không đánh occluded: nếu bị che thì giữ track và bật occluded |
+| QCV-24 | chính | #1 | traffic_light | f25 | track vắng f25–f25 rồi quay lại, không đánh occluded: nếu bị che thì giữ track và bật occluded |
+| QCV-24 | chính | #1 | traffic_light | f27 | track vắng f27–f28 rồi quay lại, không đánh occluded: nếu bị che thì giữ track và bật occluded |
+| QCV-24 | chính | #1 | traffic_light | f37 | hộp 58×96 px biến mất giữa ảnh ở f37: bắt đầu/kết thúc track sớm hoặc muộn? |
+| QCV-24 | chính | #2 | traffic_light | f31 | track vắng f31–f32 rồi quay lại, không đánh occluded: nếu bị che thì giữ track và bật occluded |
+| QCV-24 | chính | #2 | traffic_light | f34 | track vắng f34–f34 rồi quay lại, không đánh occluded: nếu bị che thì giữ track và bật occluded |
+| QCV-24 | chính | #2 | traffic_light | f42 | hộp 57×117 px biến mất giữa ảnh ở f42: bắt đầu/kết thúc track sớm hoặc muộn? |
+| QCV-24 | chính | #3 | traffic_light | f35 | track vắng f35–f35 rồi quay lại, không đánh occluded: nếu bị che thì giữ track và bật occluded |
+| QCV-24 | chính | #3 | traffic_light | f37 | track vắng f37–f38 rồi quay lại, không đánh occluded: nếu bị che thì giữ track và bật occluded |
+| QCV-24 | chính | #4 | traffic_sign | f23 | track vắng f23–f25 rồi quay lại, không đánh occluded: nếu bị che thì giữ track và bật occluded |
+| QCV-24 | chính | #4 | traffic_sign | f27 | track vắng f27–f29 rồi quay lại, không đánh occluded: nếu bị che thì giữ track và bật occluded |
+| QCV-24 | chính | #4 | traffic_sign | f31 | track vắng f31–f32 rồi quay lại, không đánh occluded: nếu bị che thì giữ track và bật occluded |
+| QCV-24 | chính | #5 | traffic_light | f38 | track vắng f38–f38 rồi quay lại, không đánh occluded: nếu bị che thì giữ track và bật occluded |
+

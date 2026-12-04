@@ -1,1 +1,41 @@
 label_id,clip,frame,track_id,label,qc_code,severity,rule_id,ambiguous_pending,note
+QC-Q11,clip_011,4,1,traffic_sign,QCV-21,chính,,yes,ứng viên check_tracks: hộp nhảy 27px (IoU<0.1) f3→f4 track #1 — mở CVAT xác nhận
+QC-Q12,clip_011,6,1,traffic_sign,QCV-21,chính,,yes,ứng viên check_tracks: hộp nhảy 36px (IoU<0.1) f5→f6 track #1 — mở CVAT xác nhận
+QC-Q13,clip_011,7,0,traffic_sign,,,,,cần xác nhận CVAT — check_tracks không gắn cờ f7 track #0 (f6 và f8 bị gắn cờ)
+QC-Q14,clip_011,7,1,traffic_sign,QCV-21,chính,,yes,ứng viên check_tracks: hộp nhảy 41px (IoU<0.1) f6→f7 track #1 — mở CVAT xác nhận
+QC-Q15,clip_011,17,2,traffic_light,,,,,cần xác nhận CVAT — không có cờ check_tracks tại f17
+QC-Q16,clip_011,21,2,traffic_light,,,,,cần xác nhận CVAT — QCV-24 ở f22 (track vắng f22-24); f21 là frame cuối trước khi mất
+QC-Q17,clip_011,27,2,traffic_light,QCV-24,chính,,yes,ứng viên check_tracks: track #2 vắng f26–f26 rồi quay lại f27 — mở CVAT xác nhận occluded
+QC-Q18,clip_011,44,3,traffic_light,,,,,cần xác nhận CVAT — không có cờ check_tracks tại f44
+QC-Q19,clip_011,47,3,traffic_light,,,,,cần xác nhận CVAT — không có cờ check_tracks tại f47
+QC-Q20,clip_011,48,3,traffic_light,,,,,cần xác nhận CVAT — không có cờ check_tracks tại f48
+QC-Q21,clip_052,10,0,traffic_light,,,,,cần xác nhận CVAT — QCV-24 ở f11 gần đây; kiểm f10 còn hiện đủ không
+QC-Q22,clip_052,13,0,traffic_light,,,,,cần xác nhận CVAT — QCV-24 ở f14 (track vắng f14); kiểm f13 OK không
+QC-Q23,clip_052,15,0,traffic_light,,,,,cần xác nhận CVAT — track vắng f14 và f16 bao quanh f15; kiểm occluded có bật không
+QC-Q24,clip_052,18,0,traffic_light,QCV-21,chính,,yes,ứng viên check_tracks: hộp nhảy 60px (IoU<0.1) f17→f18 track #0 — mở CVAT xác nhận
+QC-Q25,clip_052,19,1,traffic_light,,,,,cần xác nhận CVAT — không có cờ check_tracks tại f19 track #1
+QC-Q26,clip_052,26,4,traffic_sign,QCV-24,chính,,yes,ứng viên check_tracks: track #4 vắng f23-25 rồi hiện f26 rồi vắng lại f27-29 — kiểm lifecycle CVAT
+QC-Q27,clip_052,29,1,traffic_light,,,,,cần xác nhận CVAT — không có cờ check_tracks tại f29 track #1
+QC-Q28,clip_052,35,1,traffic_light,,,,,cần xác nhận CVAT — không có cờ check_tracks tại f35 track #1
+QC-Q29,clip_052,37,2,traffic_light,,,,,cần xác nhận CVAT — không có cờ check_tracks tại f37 track #2
+QC-Q30,clip_052,39,5,traffic_light,,,,,cần xác nhận CVAT — QCV-21 ở f37/f40/f41 track #5; f39 là điểm giữa cần kiểm
+QC-Q01,clip_086,,,,,,,,chờ N99_clip_086_team-gold.xml — điền sau khi Quân tạo xong team-gold
+QC-Q02,clip_086,,,,,,,,chờ N99_clip_086_team-gold.xml
+QC-Q03,clip_086,,,,,,,,chờ N99_clip_086_team-gold.xml
+QC-Q04,clip_086,,,,,,,,chờ N99_clip_086_team-gold.xml
+QC-Q05,clip_086,,,,,,,,chờ N99_clip_086_team-gold.xml
+QC-Q06,clip_086,,,,,,,,chờ N99_clip_086_team-gold.xml
+QC-Q07,clip_086,,,,,,,,chờ N99_clip_086_team-gold.xml
+QC-Q08,clip_086,,,,,,,,chờ N99_clip_086_team-gold.xml
+QC-Q09,clip_086,,,,,,,,chờ N99_clip_086_team-gold.xml
+QC-Q10,clip_086,,,,,,,,chờ N99_clip_086_team-gold.xml
+QC-Q31,clip_164,,,,,,,,chờ N99_clip_164_huy.xml — điền sau khi Huy push v1
+QC-Q32,clip_164,,,,,,,,chờ N99_clip_164_huy.xml
+QC-Q33,clip_164,,,,,,,,chờ N99_clip_164_huy.xml
+QC-Q34,clip_164,,,,,,,,chờ N99_clip_164_huy.xml
+QC-Q35,clip_164,,,,,,,,chờ N99_clip_164_huy.xml
+QC-Q36,clip_164,,,,,,,,chờ N99_clip_164_huy.xml
+QC-Q37,clip_164,,,,,,,,chờ N99_clip_164_huy.xml
+QC-Q38,clip_164,,,,,,,,chờ N99_clip_164_huy.xml
+QC-Q39,clip_164,,,,,,,,chờ N99_clip_164_huy.xml
+QC-Q40,clip_164,,,,,,,,chờ N99_clip_164_huy.xml

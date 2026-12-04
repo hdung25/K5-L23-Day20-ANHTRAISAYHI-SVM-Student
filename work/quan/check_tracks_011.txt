@@ -1,0 +1,32 @@
+# Kiểm track tự động: N99_clip_011_dung.xml
+
+4 track, 31 track-frame, 50 frame.
+
+Đây là **ứng viên**, chưa phải lỗi: reviewer mở CVAT xác nhận từng dòng rồi mới ghi vào Phiếu QC 2.
+
+| Mã | Mức | Số ứng viên |
+|---|---|---|
+| QCV-21 | chính | 14 |
+| QCV-22 | chính | 0 |
+| QCV-23 | nhẹ | 0 |
+| QCV-24 | chính | 2 |
+
+| Mã | Mức | Track | Lớp | Frame | Chi tiết |
+|---|---|---|---|---|---|
+| QCV-21 | chính | #0 | traffic_sign | f2 | hộp nhảy 23 px (IoU < 0,1) từ f1 sang f2: nghi gộp hai vật thể một ID |
+| QCV-21 | chính | #0 | traffic_sign | f3 | hộp nhảy 26 px (IoU < 0,1) từ f2 sang f3: nghi gộp hai vật thể một ID |
+| QCV-21 | chính | #0 | traffic_sign | f4 | hộp nhảy 30 px (IoU < 0,1) từ f3 sang f4: nghi gộp hai vật thể một ID |
+| QCV-21 | chính | #0 | traffic_sign | f5 | hộp nhảy 33 px (IoU < 0,1) từ f4 sang f5: nghi gộp hai vật thể một ID |
+| QCV-21 | chính | #0 | traffic_sign | f6 | hộp nhảy 38 px (IoU < 0,1) từ f5 sang f6: nghi gộp hai vật thể một ID |
+| QCV-21 | chính | #0 | traffic_sign | f8 | hộp nhảy 51 px (IoU < 0,1) từ f7 sang f8: nghi gộp hai vật thể một ID |
+| QCV-21 | chính | #0 | traffic_sign | f9 | hộp nhảy 64 px (IoU < 0,1) từ f8 sang f9: nghi gộp hai vật thể một ID |
+| QCV-21 | chính | #1 | traffic_sign | f1 | hộp nhảy 20 px (IoU < 0,1) từ f0 sang f1: nghi gộp hai vật thể một ID |
+| QCV-21 | chính | #1 | traffic_sign | f2 | hộp nhảy 22 px (IoU < 0,1) từ f1 sang f2: nghi gộp hai vật thể một ID |
+| QCV-21 | chính | #1 | traffic_sign | f3 | hộp nhảy 24 px (IoU < 0,1) từ f2 sang f3: nghi gộp hai vật thể một ID |
+| QCV-21 | chính | #1 | traffic_sign | f4 | hộp nhảy 27 px (IoU < 0,1) từ f3 sang f4: nghi gộp hai vật thể một ID |
+| QCV-21 | chính | #1 | traffic_sign | f5 | hộp nhảy 31 px (IoU < 0,1) từ f4 sang f5: nghi gộp hai vật thể một ID |
+| QCV-21 | chính | #1 | traffic_sign | f6 | hộp nhảy 36 px (IoU < 0,1) từ f5 sang f6: nghi gộp hai vật thể một ID |
+| QCV-21 | chính | #1 | traffic_sign | f7 | hộp nhảy 41 px (IoU < 0,1) từ f6 sang f7: nghi gộp hai vật thể một ID |
+| QCV-24 | chính | #2 | traffic_light | f22 | track vắng f22–f24 rồi quay lại, không đánh occluded: nếu bị che thì giữ track và bật occluded |
+| QCV-24 | chính | #2 | traffic_light | f26 | track vắng f26–f26 rồi quay lại, không đánh occluded: nếu bị che thì giữ track và bật occluded |
+
