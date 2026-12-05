@@ -97,5 +97,14 @@
     "human_checked_count": null,
     "per_label_human_records_provided": false,
     "evidence": "submission/TEAM_REVIEW_CONFIRMATION.md"
+  },
+  "final_member_acceptance": {
+    "status": "reported_accepted_for_closure",
+    "reported_by": "hieu",
+    "date": "2026-12-05",
+    "privacy_and_exit_retro": "member_reports_ok_not_reverified_by_assistant",
+    "coach_approval_confirmed": false,
+    "lms_submission_confirmed": false,
+    "evidence": "submission/TEAM_REVIEW_CONFIRMATION.md"
   }
 }

@@ -14,7 +14,10 @@
 
 - [x] Theo Hiếu xác nhận ngày 05/12/2026: nhóm đã tự kiểm chéo và thống nhất. Chưa báo số mẫu/người kiểm cụ thể; không đổi 70 dòng QC-AI thành kiểm người. Nguồn nhãn AI và giới hạn IAA giữ nguyên. Xem submission/TEAM_REVIEW_CONFIRMATION.md.
 - [ ] Coach phê duyệt: hiện 0. Quyết định nội bộ do Hiếu ủy quyền, không thay bằng chứng Coach.
-- [ ] Video sạch thông tin cá nhân: lượt làm mờ 2 đã chạy 200 frame/4 clip, nhưng rà đầu clip vẫn thấy che nhầm và vùng có thể sót; không chia sẻ như đã sạch. Video/ảnh chỉ local.
-- [ ] 4 thành viên xác nhận exit/retro và tự nộp LMS; trợ lý chưa thực hiện thay.
+- [x] Hiếu báo phần làm mờ đã ổn và đồng ý chốt. Trợ lý chưa nhận bản sửa mới để xác minh lại; nhận xét che thiếu/nhầm trên bản local cũ vẫn được lưu, không cấp chứng nhận sạch.
+- [x] Hiếu xác nhận tổng hợp exit/retro đã ổn và đồng ý kết thúc hồ sơ; không ký thay từng thành viên.
+- [ ] Nộp LMS: chưa có biên nhận được cung cấp; từng thành viên tự nộp link fork.
 
 Không tự xác nhận 90% điểm/rubric. Đọc submission/ANNOTATION_PROVENANCE.md cùng các báo cáo.
+
+**Đã chốt hồ sơ theo xác nhận Hiếu ngày 05/12/2026.** Nguồn xác nhận: submission/TEAM_REVIEW_CONFIRMATION.md; chưa xác nhận Coach duyệt hoặc nộp LMS.
