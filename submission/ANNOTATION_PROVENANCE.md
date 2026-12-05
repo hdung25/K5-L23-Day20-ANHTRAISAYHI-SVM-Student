@@ -1,3 +1,5 @@
+> Cập nhật 05/12/2026: Hiếu báo nhóm đã tự kiểm chéo và thống nhất. Số mẫu/người kiểm chưa được cung cấp; 70 dòng QC-AI vẫn là tự rà AI. Đọc submission/TEAM_REVIEW_CONFIRMATION.md. Các câu “0 kiểm chéo” dưới đây mô tả hồ sơ trước xác nhận, không phải khẳng định nhóm chưa kiểm.
+
 # Nguồn nhãn và giới hạn bắt buộc
 
 ## Không coi bộ số này là bằng chứng đạt 90% rubric

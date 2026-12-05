@@ -3,13 +3,13 @@
   "n_checked_ai": 70,
   "pending": 0,
   "closed_local_cases": 23,
-  "independent_human_qc": 0,
+  "independent_human_qc": null,
   "coach_approved_cr": 0,
   "formal_lab_release": false,
   "decision": "Release",
   "v0_micro_f1": 0.0,
   "v1_micro_f1_descriptive_only": 0.8041958041958042,
-  "validity": "AI self-review only; no independent or Coach approval; no rubric score claimed",
+  "validity": "AI-assisted exports and 70 AI self-review records; team subsequently reports cross-review and agreement; human sample count unreported; no Coach approval or rubric score claimed",
   "exports": [
     {
       "path": "submission/cvat_export/v0/N99_clip_086_dung.xml",
@@ -88,5 +88,14 @@
       "task_id": "48",
       "tracks": 13
     }
-  ]
+  ],
+  "team_review_confirmation": {
+    "status": "reported_completed_and_agreed",
+    "reported_by": "hieu",
+    "date": "2026-12-05",
+    "statement": "bọn t tự kiểm chéo và oke với nhau r",
+    "human_checked_count": null,
+    "per_label_human_records_provided": false,
+    "evidence": "submission/TEAM_REVIEW_CONFIRMATION.md"
+  }
 }

@@ -1,3 +1,5 @@
+> Cập nhật 05/12/2026: Hiếu báo nhóm đã tự kiểm chéo và thống nhất. Số mẫu/người kiểm chưa được cung cấp; 70 dòng QC-AI vẫn là tự rà AI. Đọc submission/TEAM_REVIEW_CONFIRMATION.md. Các câu “0 kiểm chéo” dưới đây mô tả hồ sơ trước xác nhận, không phải khẳng định nhóm chưa kiểm.
+
 # Exit ticket và retro - dữ kiện để thành viên xác nhận
 
 Bản tổng hợp do trợ lý soạn từ kết quả thật; chưa thay lời tự đánh giá/trải nghiệm cá nhân của 4 thành viên. Không tự nhận điểm từ các kết quả không độc lập.

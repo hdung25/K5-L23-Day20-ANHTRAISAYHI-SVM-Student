@@ -10,9 +10,9 @@
 - [x] Present 5 trang và exit/retro dựa trên số liệu, chưa thay xác nhận cá nhân.
 - [x] Chạy lại ma trận kiểm tra; kết quả chính xác và cảnh báo máy ở RUN_ALL_RESULTS.md. PASS không chứng minh nhãn đúng.
 
-## Chưa thể chứng nhận
+## Xác nhận nhóm và các điều kiện còn lại
 
-- [ ] Kiểm chéo người độc lập: hiện 0. Bản v1/gold do cùng trợ lý hỗ trợ không chứng minh độc lập hoặc gold khách quan.
+- [x] Theo Hiếu xác nhận ngày 05/12/2026: nhóm đã tự kiểm chéo và thống nhất. Chưa báo số mẫu/người kiểm cụ thể; không đổi 70 dòng QC-AI thành kiểm người. Nguồn nhãn AI và giới hạn IAA giữ nguyên. Xem submission/TEAM_REVIEW_CONFIRMATION.md.
 - [ ] Coach phê duyệt: hiện 0. Quyết định nội bộ do Hiếu ủy quyền, không thay bằng chứng Coach.
 - [ ] Video sạch thông tin cá nhân: lượt làm mờ 2 đã chạy 200 frame/4 clip, nhưng rà đầu clip vẫn thấy che nhầm và vùng có thể sót; không chia sẻ như đã sạch. Video/ảnh chỉ local.
 - [ ] 4 thành viên xác nhận exit/retro và tự nộp LMS; trợ lý chưa thực hiện thay.
