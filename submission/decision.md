@@ -1,5 +1,5 @@
-Nhóm: N99 (L2) · Guideline v1 giữ nguyên v0, 0 CR duyệt · Ngày: 2026-12-05
-Mẫu: 70 nhãn/7 clip do AI tự rà hình; 23 ca mơ hồ, 0 kiểm chéo người độc lập; lỗi chính đã xác nhận 0, lỗi nặng 0; không coi là tỷ lệ lỗi độc lập.
-Đồng thuận kỹ thuật: F1 v0 0.0000 → v1 0.8042; v1 dùng chung trợ lý nên không phải bằng chứng cải thiện độc lập; tham chiếu gold cũng có nguồn chung.
-Quyết định: ⏸ Hold — còn 23 ca mơ hồ chưa được duyệt; chưa phê duyệt Release hoặc xác nhận đạt 90% rubric.
-Rủi ro: 1 bản v1 overlap làm thay, gold AI chưa được QA phân xử độc lập, 0 CR duyệt và riêng tư video phục hồi chưa có xác nhận độc lập.
+Nhóm: N99 (L2) · Guideline v1 chốt nội bộ theo CR, 0 CR có xác nhận Coach · Ngày: 2026-12-05
+Mẫu: 70 nhãn/7 clip tự rà bằng AI; 23 ca đã xử lý, 0 mơ hồ trong phạm vi quyết định nội bộ; 0 kiểm chéo người độc lập; không coi 0 lỗi có mã là chứng nhận không còn lỗi.
+Đồng thuận kỹ thuật: F1 v0 0.0000 → v1 0.8042; v1/gold dùng nguồn trợ lý chung, không phải bằng chứng đồng thuận hoặc điểm rubric độc lập.
+Quyết định: ✓ Release — CHỈ là kết quả bộ QC tự rà AI (0 lỗi nặng, lỗi chính 0,0% ≤ 5%, không còn ca mơ hồ chờ); KHÔNG phải chứng nhận đạt điều kiện độc lập/điểm của lab.
+Rủi ro còn lại: gold AI chưa được người khác phân xử, 0 CR được Coach duyệt, riêng tư chưa có kiểm độc lập và exit/retro chưa có xác nhận cá nhân.

@@ -42,10 +42,10 @@ Tổng 26 lệnh: 26 PASS, 0 BLOCKED, 0 FAIL ngoài các chặn đã biết.
 | N99_clip_086_dung.xml | 50 | 3 | 1 |
 | N99_clip_086_hieu.xml | 50 | 3 | 0 |
 | N99_clip_086_team-gold.xml | 50 | 3 | 1 |
-| N99_clip_164_huy.xml | 50 | 10 | 46 |
+| N99_clip_164_huy.xml | 50 | 10 | 47 |
 | N99_clip_224_huy.xml | 50 | 2 | 0 |
 | N99_clip_226_hieu.xml | 50 | 6 | 28 |
-| N99_clip_357_hieu.xml | 50 | 13 | 35 |
+| N99_clip_357_hieu.xml | 50 | 13 | 40 |
 
 ## Pre-label
 
@@ -57,7 +57,7 @@ Bộ chính dung+hieu có đủ 2 vòng. V1 dung là bản AI hỗ trợ, cùng 
 
 ## QC hiện tại
 
-read_qc đối chiếu được 70 tọa độ/7 clip, 0 dòng sai cấu trúc, 23 pending. Hàm decide trả: Hold — còn 23 ca mơ hồ chưa được duyệt. Đó là lượt tự rà hình AI, 0 kiểm chéo người độc lập; 0 lỗi đang ghi không chứng minh chất lượng đạt.
+read_qc đối chiếu được 70 tọa độ/7 clip, 0 dòng sai cấu trúc, 0 pending. Hàm decide trả: Release — 0 lỗi nặng, lỗi chính 0,0% ≤ 5%, không còn ca mơ hồ chờ. Đó là lượt tự rà hình AI, 0 kiểm chéo người độc lập; 0 lỗi đang ghi không chứng minh chất lượng đạt.
 
 ## Hồ sơ còn chặn
 

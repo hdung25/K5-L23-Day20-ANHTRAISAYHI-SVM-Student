@@ -1,23 +1,20 @@
-# Trạng thái nhóm - 05/12/2026
+# Trạng thái nhóm · 05/12/2026
 
-## Đã có trong gói kỹ thuật
+- [x] 11 XML: 2 v0 và 9 v1, 50 frame/file; 6 clip riêng, 2 overlap v1 và 1 tham chiếu AI.
+- [x] Snapshot Task2 giữ nguyên: 1 accept, 1 edit, 8 delete, 4 missed trong 10 ID review.
+- [x] Xử lý 23 ca mở bằng ảnh nguồn: 19 bó vỉa và 4 đèn/lane. Xuất lại 4 XML từ CVAT (164/224/226/357); 0 pending nội bộ trong 70 mẫu/7 clip.
+- [x] QC-AI55 lấy lại f9/track3 clip_226 thay f18 vì đoạn bị che đã ngắt. Có bản ghi 23 quyết định và hash trước/sau: case_adjudications_23.csv.
+- [x] 4 CR nội bộ: 2 áp dụng, 2 làm rõ; guideline v1 = 1 trang v0 + 1 phụ lục. 0 CR có Coach duyệt.
+- [x] Báo cáo IAA/Gold từ XML thật; F1 v1 0,8042 chỉ mô tả bộ AI có nguồn chung.
+- [x] Memo ✓ Release chỉ cho bộ QC tự rà AI: 70 mẫu, 0 pending; formal_lab_release = false.
+- [x] Present 5 trang và exit/retro dựa trên số liệu, chưa thay xác nhận cá nhân.
+- [x] Chạy lại ma trận kiểm tra; kết quả chính xác và cảnh báo máy ở RUN_ALL_RESULTS.md. PASS không chứng minh nhãn đúng.
 
-Kiểm cuối: **26/26 lệnh PASS**, selftest và **107 unit test** đạt; session verify --submission báo đủ tệp/export. PASS này không kiểm chứng tính độc lập hoặc phê duyệt chất lượng.
+## Chưa thể chứng nhận
 
-- [x] 11 XML bắt buộc theo bộ 2 annotator: 2 v0, 9 v1 (6 clip riêng + 2 overlap + 1 tham chiếu AI); mỗi file 50 frame.
-- [x] Model/review và prelabel_report: 1 accept, 1 edit, 8 delete, 4 missed; snapshot frozen giữ nguyên.
-- [x] Báo cáo IAA hai vòng và Gold từ script; v1 F1 kỹ thuật 0,8042, không phải phép đo độc lập.
-- [x] 70 tọa độ/7 clip đã tự rà hình bằng AI, có hash; 23 pending, 0 kiểm chéo người độc lập.
-- [x] Memo ⏸ Hold, 10 ca biên, 3 CR đề xuất, guideline v1 fallback giữ nguyên v0.
-- [x] Bộ present.pdf 5 trang và câu trả lời exit/retro dựa trên số liệu, ghi rõ cần thành viên xác nhận.
-- [x] AI privacy first-pass cho 4 clip phục hồi; video/ảnh ở local, không đưa vào Git.
+- [ ] Kiểm chéo người độc lập: hiện 0. Bản v1/gold do cùng trợ lý hỗ trợ không chứng minh độc lập hoặc gold khách quan.
+- [ ] Coach phê duyệt: hiện 0. Quyết định nội bộ do Hiếu ủy quyền, không thay bằng chứng Coach.
+- [ ] Video sạch thông tin cá nhân: lượt làm mờ 2 đã chạy 200 frame/4 clip, nhưng rà đầu clip vẫn thấy che nhầm và vùng có thể sót; không chia sẻ như đã sạch. Video/ảnh chỉ local.
+- [ ] 4 thành viên xác nhận exit/retro và tự nộp LMS; trợ lý chưa thực hiện thay.
 
-## Điều kiện chất lượng chưa hoàn tất
-
-- [ ] Người khác xác nhận/sửa 23 mẫu pending và rà lại 70 mẫu nếu cần kiểm chéo độc lập.
-- [ ] Dũng/Hiếu xác nhận quy trình v1 độc lập; Quân/người thay thế phân xử tham chiếu task54. Bản AI hiện tại không đáp ứng tính độc lập dù checker định dạng có thể PASS.
-- [ ] Phản hồi thực tế của CR: hiện 0 được duyệt; chưa áp dụng rule mới.
-- [ ] Kiểm riêng tư native frame, sửa các vùng che thiếu/che nhầm trước khi dùng/chia sẻ video đã xử lý.
-- [ ] Thành viên xác nhận phần tự chấm/retro; chưa giả mạo trải nghiệm hay chữ ký.
-
-Không xác nhận đạt 90% điểm hoặc 90% yêu cầu chất lượng. Đây là bộ kỹ thuật có nguồn hỗ trợ minh bạch; xem submission/ANNOTATION_PROVENANCE.md trước khi đọc điểm/số của script. Kết quả kiểm tra tái lập: RUN_ALL_RESULTS.md.
+Không tự xác nhận 90% điểm/rubric. Đọc submission/ANNOTATION_PROVENANCE.md cùng các báo cáo.

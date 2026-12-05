@@ -8,9 +8,9 @@ from reportlab.platypus import Paragraph
 from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.colors import HexColor,white
 R=Path(__file__).resolve().parents[2];state=json.loads((R/'submission/assisted_manifest.json').read_text(encoding='utf-8'))
-assert state['n_checked_ai']==70 and state['pending']==23
+assert state['n_checked_ai']==70 and state['pending']==0 and state['formal_lab_release'] is False
 pdfmetrics.registerFont(TTFont('Arial','C:/Windows/Fonts/arial.ttf'));pdfmetrics.registerFont(TTFont('ArialBold','C:/Windows/Fonts/arialbd.ttf'))
-c=canvas.Canvas(str(R/'submission/present.pdf'),pagesize=(960,540));c.setTitle('N99 Day20 - AI assisted package - Hold');c.setAuthor('N99 / AI-assisted evidence summary')
+c=canvas.Canvas(str(R/'submission/present.pdf'),pagesize=(960,540));c.setTitle('N99 Day20 - local AI self-review only');c.setAuthor('N99 / AI-assisted evidence summary')
 ink=HexColor('#15345b');muted=HexColor('#536375');alert=HexColor('#a12828')
 slides=[
  ('Pre-label: review 10 trong 12 track model',[
@@ -31,18 +31,18 @@ slides=[
   'ID switch v1: 0/115 track-frame khớp; flicker: 0 ở mỗi bản. Số máy không tự động chứng minh nhãn đúng.',
   'Cùng trợ lý đã xem/sửa các v1: không kết luận CR làm tăng đồng thuận độc lập. CI hẹp không khắc phục thiên lệch nguồn chung.'
  ],'Nguồn: iaa_report.md; 2 XML mỗi vòng, 50 frame; v1 không độc lập','Đo trên XML thật, nhưng đây KHÔNG phải kết quả IAA độc lập của 2 người.'),
- ('10 ca biên, 3 CR đề xuất, 0 CR duyệt',[
+ ('10 ca biên, 4 CR nội bộ, 0 Coach duyệt',[
   'Triage: A = 5, B = 4, C = 1. Có 10 ca với clip/frame và Rule ID.',
   'EC-H02 / clip_357 f17 / R-TRK-04: vạch đứt bị model gọi road_arrow. CR-H01 làm rõ phân biệt lane và mũi tên.',
-  'EC-H06 / clip_226 f20 / R-TRK-02: chân bó vỉa khác mép sơn. CR-H02 đang đề xuất; 19 mẫu bó vỉa trong lượt tự rà còn pending.',
-  'Có 3 CR đề xuất, 0 bằng chứng gửi/duyệt. Guideline v1 giữ nguyên v0 theo SUBMISSION.md; changelog: Chưa áp dụng thay đổi.'
+  'CR-H02 / R-TRK-02: chọn chân bó vỉa giáp lòng đường; ngắt đoạn không đủ chứng cứ. CR-H04 / R-TRK-01: nối ID qua 7 frame che chỉ khi xác định cùng vật thể.',
+  'Hiếu ủy quyền chốt nội bộ: 2 CR áp dụng, 2 làm rõ; 0 Coach duyệt. Guideline v1 giữ trang v0, thêm 1 trang phụ lục có nguồn ủy quyền.'
  ],'Nguồn: edge_cases.csv; cr_form.csv; changelog.md; QC-AI','Không tự tạo xác nhận Coach hoặc ghi rule mới đã được duyệt.'),
- ('Quyết định: Hold - 23 ca còn mơ hồ',[
-  'Đã tự rà hình 70 nhãn/7 clip: 47 chưa thấy lỗi rõ, 23 pending; 0 kiểm chéo người độc lập. Không dùng 0 lỗi có mã để suy ra tỷ lệ lỗi thực = 0.',
-  '23 pending: 19 bó vỉa và 4 ca đèn/lane tối hoặc bị che. Script và memo cùng kết luận Hold; 0 CR được duyệt.',
+ ('Release kỹ thuật - chỉ lượt tự rà AI',[
+  '70 nhãn/7 clip tự rà hình: đã xử lý 23 ca mở, còn 0 pending nội bộ; xuất lại 4 XML. Có 0 kiểm chéo người độc lập, không suy ra tỷ lệ lỗi thực bằng 0.',
+  'Sửa bó vỉa 224/226, hộp đèn và lane vàng 164, dựng lại lane giữa 357 theo vạch sơn. QC-AI55 đổi f18 sang f9 vì đoạn bị che đã ngắt.',
   'Gold AI có nguồn chung: F1 tham chiếu dung = 1,0000, hieu = 0,8042. Điểm máy không phải điểm rubric được công nhận; cần QA phân xử độc lập.',
-  'Bài học: giữ snapshot/hash, không gán công việc AI cho thành viên. Video phục hồi vẫn là privacy first-pass, còn che thiếu/nhầm; chỉ lưu local.'
- ],'Nguồn: gold_report.md; decision.md; QC-AI01..70; provenance','Gói kỹ thuật đầy đủ không xác nhận 90% chất lượng/rubric hoặc đủ điều kiện Release.')]
+  'Formal lab release = false: gold có nguồn chung, 0 Coach duyệt, exit chưa có xác nhận cá nhân. Privacy lượt 2 còn che thiếu/nhầm, chỉ lưu local.'
+ ],'Nguồn: gold_report.md; decision.md; case_adjudications_23.csv','Release của hàm decide chỉ áp dụng QC tự rà AI; chưa chứng nhận điều kiện độc lập của lab.')]
 for n,(title,body,source,warning) in enumerate(slides,1):
  c.setFillColor(white);c.rect(0,0,960,540,fill=1,stroke=0);c.setFillColor(ink);c.setFont('ArialBold',27);c.drawString(55,488,title);y=441
  for text in body:

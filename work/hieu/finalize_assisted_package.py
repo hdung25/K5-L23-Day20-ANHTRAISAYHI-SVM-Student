@@ -9,6 +9,8 @@ R=Path(__file__).resolve().parents[2];sys.path.insert(0,str(R));O=R/'data/group_
 from svmlab.gold_compare import qc_reference_exports,qc_clips_from_session,build_report
 def run(args):subprocess.run([sys.executable,*map(str,args)],cwd=R,check=True)
 def main():
+ if json.loads((R/'submission/assisted_manifest.json').read_text(encoding='utf-8')).get('phase')=='local_cases_closed':
+  raise SystemExit('Historical builder disabled: would reset 23 resolved cases.')
  refs=qc_reference_exports(R/'submission/cvat_export/v1','N99',qc_clips_from_session((R/'submission/session.md').read_text(encoding='utf-8-sig')))
  with (O/'qc_review70.csv').open(encoding='utf-8-sig',newline='') as f:d=csv.DictReader(f);cols=list(d.fieldnames);rows=list(d)
  assert len(rows)==70

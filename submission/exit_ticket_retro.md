@@ -10,14 +10,14 @@ Bản tổng hợp do trợ lý soạn từ kết quả thật; chưa thay lời
 | Thành viên | Ca có bằng chứng để trình bày |
 |---|---|
 | Dũng | clip_052 f43/44: đèn vẫn còn một phần rồi ra khỏi ảnh; R-TRK-03. Hai clip riêng sau sửa có 2/3 track, còn 17/6 ứng viên máy. |
-| Hiếu | EC-H04, clip_086 f19-25: biển bị che 7 frame; R-TRK-01. Giữ nguyên v0, v1 quay lại cùng ID f26; cần xác nhận cách xử lý che dài. |
-| Huy | EC-H06, clip_226 f20: chân bó vỉa khác mép sơn; R-TRK-02, CR-H02 đề xuất; có 19 mẫu bó vỉa còn pending trong QC-AI. |
-| Quân | QC-AI67/70, clip_357 f25/f48: endpoint lane gần/xuyên vùng xe che, occluded=0; R-TRK-01. Đây là tự rà AI, chưa phải Quân đã xác nhận. |
+| Hiếu | EC-H04, clip_086 f19-25: biển bị che 7 frame; R-TRK-01. Giữ nguyên v0, v1 quay lại cùng ID f26; đã chốt nội bộ qua CR-H04, 0 Coach duyệt. |
+| Huy | EC-H06, clip_226 f20: chân bó vỉa khác mép sơn; R-TRK-02, CR-H02 chọn chân giáp lòng đường; 19 mẫu bó vỉa đã xử lý nội bộ. |
+| Quân | QC-AI67/70, clip_357 f25/f48: lane giữa đã dựng lại theo vạch sơn nhìn thấy, cắt phần thiếu chứng cứ; R-TRK-01. Đây là tự rà AI, chưa phải Quân đã xác nhận. |
 
-3. **Quyết định là gì và căn cứ?** ⏸ Hold: 70 lượt tự rà hình/7 clip, 23 ca mơ hồ, 0 kiểm chéo người độc lập. Phiếu ghi 0 lỗi có mã vì chưa có lỗi được xác nhận; không diễn giải thành tỷ lệ lỗi thực = 0. Tham chiếu gold AI có nguồn chung, chưa phải phân xử khách quan.
+3. **Quyết định là gì và căn cứ?** ✓ Release chỉ cho QC tự rà AI: 70 mẫu/7 clip, đã xử lý 23 ca, 0 pending nội bộ, 0 kiểm chéo người độc lập; formal_lab_release=false. Phiếu ghi 0 lỗi có mã vì chưa có lỗi được xác nhận; không diễn giải thành tỷ lệ lỗi thực = 0. Tham chiếu gold AI có nguồn chung, chưa phải phân xử khách quan.
 
 ## Ba câu retro
 
 1. **Bước nên giữ:** đề xuất giữ snapshot và hash export. 20 tọa độ cũ của 011/052 đã phải lấy lại sau sửa ID/hình học; không tái sử dụng kết quả snapshot cũ.
-2. **Nút thắt còn thấy trong hồ sơ:** 23 ca pending, 0 CR duyệt và 0 kiểm chéo người độc lập; không có căn cứ để khẳng định bước nào tốn nhiều phút nhất.
-3. **Việc tiếp theo:** đề xuất Quân hoặc người thay thế kiểm 23 ca và phân xử task54; Dũng/Hiếu xác nhận v1 độc lập; Huy/Guideline Owner theo dõi 3 CR. Đây là đề xuất phân công, chưa phải lời hứa hoặc xác nhận của các thành viên.
+2. **Nút thắt còn thấy trong hồ sơ:** 0 pending nội bộ sau xử lý 23 ca, 4 CR nội bộ nhưng 0 Coach duyệt và 0 kiểm chéo người độc lập; không có căn cứ để khẳng định bước nào tốn nhiều phút nhất.
+3. **Việc tiếp theo:** đề xuất Quân hoặc người thay thế kiểm độc lập 70 mẫu, nhất là 23 ca đã xử lý, và phân xử task54; Dũng/Hiếu xác nhận v1 độc lập; Huy/Guideline Owner theo dõi 4 CR nội bộ. Đây là đề xuất phân công, chưa phải lời hứa hoặc xác nhận của các thành viên.

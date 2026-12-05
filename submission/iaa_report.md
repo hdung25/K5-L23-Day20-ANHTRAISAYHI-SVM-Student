@@ -109,4 +109,7 @@ CI bootstrap lấy mẫu lại theo track-frame trong clip này. Các frame li�
 2. clip_086 f20/f35: cac hop v0 dung bam bang thong tin/cua hang va cum den trang tri. Ban ho tro bo 3 track cu, them bien cam do that group=prohibitory. Khong thay doi v0.
 3. clip_086 f19-25: bien cam do bi che hoan toan 7 frame; v1 dung dung outside tai f19 va tro lai f26 cung ID. f49 bien lon nhanh khi xe tien gan; anh crop xac nhan cung bien, 1 canh bao jump khong tu dong thanh loi ID.
 
-Quy uoc chinh thuc hien van la v0 (0 CR duyet). Ca che dai hon vi du trong guideline va hinh hoc suy luan con can nguoi khac xac nhan. Ban tham chieu AI tai task54 la tam thoi, dung trace lane trai cua Hieu, guide lane phai va hop bien tu luot ho tro; khong phai team-gold khach quan do Quan phan xu.
+Quy uoc v1 hien da duoc chot NOI BO theo yeu cau Hieu, CR-H02/04; 0 CR duoc Coach duyet. Ca che dai hon vi du trong guideline va hinh hoc suy luan con can nguoi khac xac nhan. Ban tham chieu AI tai task54 la tam thoi, dung trace lane trai cua Hieu, guide lane phai va hop bien tu luot ho tro; khong phai team-gold khach quan do Quan phan xu.
+
+
+Đợt chốt nội bộ: 23 ca QC đã xử lý theo case_adjudications_23.csv, CR-H02/04 áp dụng nội bộ; CR-H01/03 là giải thích quy tắc hiện có. Không sửa các số IAA hoặc ghi tác động nhân quả từ bộ v1 không độc lập.

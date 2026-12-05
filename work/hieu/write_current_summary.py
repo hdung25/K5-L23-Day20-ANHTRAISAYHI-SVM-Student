@@ -3,6 +3,8 @@ from pathlib import Path
 import json,csv,hashlib,xml.etree.ElementTree as E
 R=Path(__file__).resolve().parents[2];O=R/'data/group_completion'
 def main():
+ if json.loads((R/'submission/assisted_manifest.json').read_text(encoding='utf-8')).get('phase')=='local_cases_closed':
+  raise SystemExit('Historical builder disabled: would overwrite resolved cases. See GROUP_COMPLETION_STATUS.md.')
  s=json.loads((O/'assisted_state.json').read_text());assert s['n_checked_ai']==70 and s['pending']==23 and s['decision']=='Hold'
  manifest={k:v for k,v in s.items() if k!='gold_scores_descriptive_only'}
  manifest['validity']='AI assisted, not independent; gold has shared sources; no rubric score claimed'

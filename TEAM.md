@@ -7,7 +7,7 @@
 
 ## Điều chỉnh bộ overlap để hoàn thiện hồ sơ (05/12/2026)
 
-README và SUBMISSION cho phép 2–3 annotator. Bộ đối chiếu chính từ đây dùng **2 bí danh dung và hieu** ở cả v0/v1, dựa trên 2 export v0 đã có; không dựng thêm lịch sử v0 của Huy sau trao đổi. Huy tiếp tục 2 clip riêng và ca biên/CR. Bảng dưới giữ kế hoạch phân công ban đầu, không phải xác nhận mọi thao tác đã hoàn tất. Hiện đã có v1 dung và tham chiếu task54 do AI hỗ trợ, chưa đáp ứng tính độc lập/QA phân xử của người khác. Phiếu có 70 lượt AI tự rà, 23 pending, 0 kiểm chéo người độc lập. Đọc submission/ANNOTATION_PROVENANCE.md trước khi dùng các số IAA/Gold.
+README và SUBMISSION cho phép 2–3 annotator. Bộ đối chiếu chính từ đây dùng **2 bí danh dung và hieu** ở cả v0/v1, dựa trên 2 export v0 đã có; không dựng thêm lịch sử v0 của Huy sau trao đổi. Huy tiếp tục 2 clip riêng và ca biên/CR. Bảng dưới giữ kế hoạch phân công ban đầu, không phải xác nhận mọi thao tác đã hoàn tất. Hiện đã có v1 dung và tham chiếu task54 do AI hỗ trợ, chưa đáp ứng tính độc lập/QA phân xử của người khác. Phiếu có 70 lượt AI tự rà, 23 ca đã xử lý và 0 pending nội bộ, 0 kiểm chéo người độc lập. Đọc submission/ANNOTATION_PROVENANCE.md trước khi dùng các số IAA/Gold.
 
 | Tài khoản GitHub | Vai vòng 1 → vòng 2 | Phần việc hoặc tệp phụ trách |
 |---|---|---|

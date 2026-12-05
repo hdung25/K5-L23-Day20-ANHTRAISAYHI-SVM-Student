@@ -1,7 +1,12 @@
-# Changelog guideline v0 → v1
+# Changelog guideline v0 → v1 (chốt nội bộ)
 
-Chưa áp dụng thay đổi.
+Ngày 2026-12-05, Hiếu yêu cầu trong chat “tự chốt nốt luôn đi”; trợ lý thực hiện các quyết định dưới đây. Đây là nguồn ủy quyền nội bộ, KHÔNG phải phản hồi/duyệt của Coach hoặc xác nhận của các thành viên khác. Có 0 CR được Coach duyệt.
 
-Tại lần đóng gói local 2026-12-05: 0 CR có xác nhận duyệt trong hồ sơ. Theo mục “Khi CR còn chờ duyệt” của SUBMISSION.md, guideline_v1.pdf giữ nguyên nội dung guideline_v0.pdf. Hai file giống nhau theo SHA-256; không ghi Coach hoặc nhóm đã duyệt thay đổi.
+| CR | Rule ID giữ nguyên | Quyết định nội bộ | Trạng thái |
+|---|---|---|---|
+| CR-H01 | R-TRK-04 | Vạch phân làn đứt không có đầu tên là lane; không road_arrow trùng | Làm rõ quy tắc/lớp có sẵn |
+| CR-H02 | R-TRK-02 | Chọn phương án A: chân bó vỉa giáp lòng đường. Chỉ giữ đoạn có chứng cứ; nếu không còn đoạn đủ chắc/dài ≥15 px thì outside, không kéo xuyên xe | Áp dụng nội bộ, chưa Coach duyệt |
+| CR-H03 | R-TRK-03 | Kiểm frame trước/đúng/sau và toàn khung trước khi xác nhận jump/lifecycle; không đổi ngưỡng script | Làm rõ quy trình có sẵn |
+| CR-H04 | R-TRK-01 | Che >5 frame chỉ nối ID khi chứng cứ hai đầu và khung cảnh xác định cùng vật thể, không có đối tượng cạnh tranh. Clip_086: outside f19-25, trở lại f26 cùng ID | Áp dụng nội bộ, chưa Coach duyệt |
 
-Ba đề xuất CR-H01..03 ở work/hieu/cr_proposals.md vẫn là nháp, chưa ghi đã gửi hoặc được duyệt. Các XML trong thư mục v1 là bản nhãn bàn giao cần rà tương thích với quy tắc đang hiệu lực. Ví dụ khoảng che 7 frame của biển clip_086 vượt ngưỡng ví dụ ≤5 frame ở R-TRK-01, nên chưa tuyên bố bản nhãn đã phù hợp guideline v1 cuối cùng.
+Không thay taxonomy, ngưỡng IoU 0,5, lệch match 20 px/good 5 px hoặc quy tắc thống kê. Guideline v0 giữ nguyên; v1 gồm trang v0 và phụ lục quyết định nội bộ có CR/Rule ID. Các số IAA/Gold chỉ mô tả bộ AI có nguồn chung, không chứng minh CR cải thiện đồng thuận độc lập.

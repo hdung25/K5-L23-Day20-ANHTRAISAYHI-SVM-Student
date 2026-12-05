@@ -29,9 +29,9 @@ Kappa thuộc tính trên cặp khớp với gold (n = số cặp):
 
 ## Phiếu QC 2
 
-Mẫu kiểm: 70 nhãn (≥ 60) · lỗi nặng: 0 · lỗi chính: 0 (0,0%) · lỗi nhẹ: 0 · ca mơ hồ chờ duyệt: 23
+Mẫu kiểm: 70 nhãn (≥ 60) · lỗi nặng: 0 · lỗi chính: 0 (0,0%) · lỗi nhẹ: 0 · ca mơ hồ chờ duyệt: 0
 
-**Quyết định: ⏸ Hold** — lý do: còn 23 ca mơ hồ chưa được duyệt.
+**Quyết định: ✓ Release** — lý do: 0 lỗi nặng, lỗi chính 0,0% ≤ 5%, không còn ca mơ hồ chờ.
 
 | Clip | Nhãn đã kiểm | Nhãn trong XML | Trạng thái mẫu |
 |---|---:|---:|---|
@@ -40,7 +40,7 @@ Mẫu kiểm: 70 nhãn (≥ 60) · lỗi nặng: 0 · lỗi chính: 0 (0,0%) · 
 | clip_052 | 10 | 53 | Đã lấy mẫu |
 | clip_164 | 10 | 131 | Đã lấy mẫu |
 | clip_224 | 10 | 66 | Đã lấy mẫu |
-| clip_226 | 10 | 114 | Đã lấy mẫu |
+| clip_226 | 10 | 105 | Đã lấy mẫu |
 | clip_357 | 10 | 234 | Đã lấy mẫu |
 
 Chép số liệu vào memo 5 dòng (templates/decision.md). Rủi ro còn lại lấy từ thẻ metadata clip.
@@ -52,8 +52,8 @@ Chép số liệu vào memo 5 dòng (templates/decision.md). Rủi ro còn lại
 - `N99_clip_086_dung.xml` · `1b6215b5beb7512e2c516d7cf7abf021dd6ffb078cff09012bdb941bf08384b0`
 - `N99_clip_086_hieu.xml` · `7921facbb1ab42012f1f1ed2283b0cc98958709a2c9ba336f36a88cfb052ac57`
 - `N99_clip_086_team-gold.xml` · `15333a756afd2b33042e3ecccc243771ed91f5adecea75b10bf6d85986945857`
-- `N99_clip_164_huy.xml` · `d0e7b6417d639f9e4825d8598d0859cb97051ed988098c6ae0facbd158898d16`
-- `N99_clip_224_huy.xml` · `fc5b139dc8d1ff57d78e8cd744b6a44e8e00c9be24ecb8ce64c09ab084b17559`
-- `N99_clip_226_hieu.xml` · `5fb32a0c865d4f283307cacf088d141a67d6783a7e7f75808b49d84589e1f26b`
-- `N99_clip_357_hieu.xml` · `e500dbca7cd5ac9cb90a4da862453766c3c844272dda1874c5705ade8cb84220`
-- `qc2_sheet.csv` · `d6f670f85d91805e3598b7878d37a3a0cfa1d77e4cf968c48ed0b8322101582f`
+- `N99_clip_164_huy.xml` · `636617a5a25a1e02bfe0bfb2bf0edb46ac33c34d3123e889d160d83738e5ba82`
+- `N99_clip_224_huy.xml` · `4438f1087969bcd9a0afdac46eb1d3414abdbdf237ca825daaa8a7e1e7b156b0`
+- `N99_clip_226_hieu.xml` · `a2612bf0e7a165ffda226a26a1abb1cbc727c1ec9895f6535e1afd095abb47bb`
+- `N99_clip_357_hieu.xml` · `3662ebec76a451a2107b09a32da5f5df805fda7d1bf0c9b6a6a6eed64cb28341`
+- `qc2_sheet.csv` · `108c15af42be5e7a539e27ef1ed88ec0ec2b286ed91bf9587ebeb9fe83a3dacc`
