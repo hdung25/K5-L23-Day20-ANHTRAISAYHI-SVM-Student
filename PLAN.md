@@ -1,5 +1,7 @@
 # Kế hoạch triển khai Day 20 · Xưởng nhãn video Road/SVM (Đội hình 4 thành viên)
 
+> **Điều chỉnh 05/12/2026:** bộ overlap chính dùng **dung + hieu (2 annotator)** theo phạm vi 2–3 của README/SUBMISSION, dựa trên 2 v0 đã có. Các phần bên dưới nói 3 annotator là kế hoạch ban đầu; không tạo v0 Huy sau trao đổi. Giữ đủ 6 clip riêng. Lệnh IAA/Gold khi hoàn tất dùng 2 bí danh ở cả v0/v1, chưa coi AI làm thay là đánh giá độc lập. Trạng thái mới nhất: work/hieu/GROUP_COMPLETION_STATUS.md.
+
 > **Nhóm:** ANHTRAISAYHI · **Mã nhóm: `N99`** · **Level: L2** · **Phiên: `D20-AI20k` (`session_tag: b89154a4`)**
 > **Thành viên (4 người):**
 > 1. **Hà Huy Dũng** (`@hdung25`, bí danh XML: `dung`) — Guideline Owner + Data/Repo Lead + Annotator 1

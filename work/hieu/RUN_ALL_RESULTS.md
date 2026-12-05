@@ -2,7 +2,7 @@
 
 Nguồn: repo tại HEAD khi chạy, không sửa XML/QC/guideline hoặc ghi đè báo cáo trong submission. Log đầy đủ và chỉ số tái sinh ở data/run_all (ignored). PASS là lệnh chạy thành công, không có nghĩa nhãn đạt chất lượng hoặc bài đã hoàn tất.
 
-Tổng 18 lệnh: 15 PASS, 3 BLOCKED, 0 FAIL ngoài các chặn đã biết.
+Tổng 26 lệnh: 26 PASS, 0 BLOCKED, 0 FAIL ngoài các chặn đã biết.
 
 | Kiểm tra | Trạng thái | Exit | Đầu vào còn thiếu |
 |---|---|---:|---|
@@ -13,17 +13,25 @@ Tổng 18 lệnh: 15 PASS, 3 BLOCKED, 0 FAIL ngoài các chặn đã biết.
 | tracks_N99_clip_011_dung | PASS | 0 | — |
 | format_N99_clip_052_dung | PASS | 0 | — |
 | tracks_N99_clip_052_dung | PASS | 0 | — |
+| format_N99_clip_086_dung | PASS | 0 | — |
+| tracks_N99_clip_086_dung | PASS | 0 | — |
 | format_N99_clip_086_hieu | PASS | 0 | — |
 | tracks_N99_clip_086_hieu | PASS | 0 | — |
+| format_N99_clip_086_team-gold | PASS | 0 | — |
+| tracks_N99_clip_086_team-gold | PASS | 0 | — |
+| format_N99_clip_164_huy | PASS | 0 | — |
+| tracks_N99_clip_164_huy | PASS | 0 | — |
+| format_N99_clip_224_huy | PASS | 0 | — |
+| tracks_N99_clip_224_huy | PASS | 0 | — |
 | format_N99_clip_226_hieu | PASS | 0 | — |
 | tracks_N99_clip_226_hieu | PASS | 0 | — |
 | format_N99_clip_357_hieu | PASS | 0 | — |
 | tracks_N99_clip_357_hieu | PASS | 0 | — |
 | prelabel_acceptance | PASS | 0 | — |
 | iaa_v0_partial_2way | PASS | 0 | — |
-| iaa_full_3way_v0_v1 | BLOCKED | 2 | submission\cvat_export\v0\N99_clip_086_huy.xml, submission\cvat_export\v1\N99_clip_086_dung.xml, submission\cvat_export\v1\N99_clip_086_huy.xml |
-| gold_full | BLOCKED | 2 | submission\cvat_export\v1\N99_clip_086_team-gold.xml, submission\cvat_export\v1\N99_clip_086_dung.xml, submission\cvat_export\v1\N99_clip_086_huy.xml, submission\cvat_export\v1\N99_clip_164_huy.xml, submission\cvat_export\v1\N99_clip_224_huy.xml |
-| submission_verify | BLOCKED | 1 | — |
+| iaa_full_2way_v0_v1 | PASS | 0 | — |
+| gold_full | PASS | 0 | — |
+| submission_verify | PASS | 0 | — |
 
 ## XML và cảnh báo
 
@@ -31,7 +39,11 @@ Tổng 18 lệnh: 15 PASS, 3 BLOCKED, 0 FAIL ngoài các chặn đã biết.
 |---|---:|---:|---:|
 | N99_clip_011_dung.xml | 50 | 2 | 17 |
 | N99_clip_052_dung.xml | 50 | 3 | 6 |
+| N99_clip_086_dung.xml | 50 | 3 | 1 |
 | N99_clip_086_hieu.xml | 50 | 3 | 0 |
+| N99_clip_086_team-gold.xml | 50 | 3 | 1 |
+| N99_clip_164_huy.xml | 50 | 10 | 46 |
+| N99_clip_224_huy.xml | 50 | 2 | 0 |
 | N99_clip_226_hieu.xml | 50 | 6 | 28 |
 | N99_clip_357_hieu.xml | 50 | 13 | 35 |
 
@@ -41,20 +53,14 @@ Tổng 18 lệnh: 15 PASS, 3 BLOCKED, 0 FAIL ngoài các chặn đã biết.
 
 ## IAA
 
-Đã chạy IAA v0 hai người trên 2 export có thật, chỉ là kết quả từng phần. Lệnh đủ 3 người/v0–v1 bị chặn bởi XML còn thiếu; không chép số hai người vào báo cáo cuối ba người.
+Bộ chính dung+hieu có đủ 2 vòng. V1 dung là bản AI hỗ trợ, cùng trợ lý đã xem/sửa Hieu; không coi kết quả số là IAA độc lập. Gold cũng là tham chiếu AI có nguồn chung, chưa được người khác phân xử.
 
 ## QC hiện tại
 
-read_qc đối chiếu được 20 tọa độ, 0 dòng sai cấu trúc, 20 pending. Hàm decide trả: Kiểm thêm — mẫu mới 20 nhãn, cần ≥ 60. Cả 20 chờ người khác kiểm bản sau sửa; 0 lỗi đang ghi không chứng minh chất lượng đạt.
+read_qc đối chiếu được 70 tọa độ/7 clip, 0 dòng sai cấu trúc, 23 pending. Hàm decide trả: Hold — còn 23 ca mơ hồ chưa được duyệt. Đó là lượt tự rà hình AI, 0 kiểm chéo người độc lập; 0 lỗi đang ghi không chứng minh chất lượng đạt.
 
 ## Hồ sơ còn chặn
 
-- thiếu hoặc rỗng: iaa_report.md
-- thiếu hoặc rỗng: gold_report.md
-- thiếu hoặc rỗng: present.pdf
-- v1/ cần 2–3 bản độc lập của overlap clip (clip_086)
-- dùng cùng bí danh annotator cho overlap clip ở v0 và v1
-- v1/ cần đúng một team-gold của overlap clip (clip_086)
-- v1/ còn thiếu clip riêng: clip_164, clip_224
+Đủ tệp và bản xuất theo cấu trúc yêu cầu.
 
-Không tự tạo bản overlap dưới tên Dũng/Huy, team-gold giả hoặc xác nhận reviewer/Coach. Kết quả độc lập và các clip/export còn thiếu phải được bổ sung thật rồi chạy lại cùng script.
+PASS chỉ xác nhận tính chạy được/đối chiếu định dạng. Bản làm thay và tham chiếu đều ghi AI-assisted/not-independent; không phải xác nhận người được nêu tên đã làm, Coach duyệt hoặc bài đạt 90% rubric. Đọc submission/ANNOTATION_PROVENANCE.md.

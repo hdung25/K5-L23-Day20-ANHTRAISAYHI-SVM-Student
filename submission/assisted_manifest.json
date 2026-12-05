@@ -1,0 +1,88 @@
+{
+  "n_checked_ai": 70,
+  "pending": 23,
+  "independent_human_qc": 0,
+  "decision": "Hold",
+  "v0_micro_f1": 0.0,
+  "v1_micro_f1_descriptive_only": 0.8041958041958042,
+  "validity": "AI assisted, not independent; gold has shared sources; no rubric score claimed",
+  "exports": [
+    {
+      "path": "submission/cvat_export/v0/N99_clip_086_dung.xml",
+      "sha256_raw": "07f72d891e070c1362ab437a2c01804c73c46a4409d6c97c432e57b3479d5dcd",
+      "frames": 50,
+      "task_id": "25",
+      "tracks": 3
+    },
+    {
+      "path": "submission/cvat_export/v0/N99_clip_086_hieu.xml",
+      "sha256_raw": "a5452f4098d1f17d670d036c8c0db72371b90d6277ff1e576582037d3e8685ad",
+      "frames": 50,
+      "task_id": "33",
+      "tracks": 3
+    },
+    {
+      "path": "submission/cvat_export/v1/N99_clip_011_dung.xml",
+      "sha256_raw": "d45ba2b13d5391e1d46ceff89638ba60830f1d48d67556daddcf66517db0838d",
+      "frames": 50,
+      "task_id": "49",
+      "tracks": 2
+    },
+    {
+      "path": "submission/cvat_export/v1/N99_clip_052_dung.xml",
+      "sha256_raw": "fdda4d78759eeb4daa6ca1ef2a85364d54add5517e0b5f3284e163edca71b57c",
+      "frames": 50,
+      "task_id": "50",
+      "tracks": 3
+    },
+    {
+      "path": "submission/cvat_export/v1/N99_clip_086_dung.xml",
+      "sha256_raw": "826b7d0ce06f25d4fa2ff211741cacd1714d0841bd2677da73b42d25e8d43950",
+      "frames": 50,
+      "task_id": "53",
+      "tracks": 3
+    },
+    {
+      "path": "submission/cvat_export/v1/N99_clip_086_hieu.xml",
+      "sha256_raw": "20a32f22d56014d19214690d08d7a3c2111cbd8cc9843976dbdcf68b73c86cee",
+      "frames": 50,
+      "task_id": "46",
+      "tracks": 3
+    },
+    {
+      "path": "submission/cvat_export/v1/N99_clip_086_team-gold.xml",
+      "sha256_raw": "5f1e215012a8124fa05181b6cdb52cd1f7718fa340c449bdddf8c83eaa14aa40",
+      "frames": 50,
+      "task_id": "54",
+      "tracks": 3
+    },
+    {
+      "path": "submission/cvat_export/v1/N99_clip_164_huy.xml",
+      "sha256_raw": "a58a7961518734839a928bb48ac788aa288f0f384186ba15b894e4fa840ea058",
+      "frames": 50,
+      "task_id": "51",
+      "tracks": 10
+    },
+    {
+      "path": "submission/cvat_export/v1/N99_clip_224_huy.xml",
+      "sha256_raw": "8ef7e7697f08ad488fadb0e424571ac2a6addbf9a65a2009714fbc9fa2d6f429",
+      "frames": 50,
+      "task_id": "52",
+      "tracks": 2
+    },
+    {
+      "path": "submission/cvat_export/v1/N99_clip_226_hieu.xml",
+      "sha256_raw": "535f28c5316ceb578ede2541e21cf7790950d3835ccdbb11984b7c808354562f",
+      "frames": 50,
+      "task_id": "47",
+      "tracks": 6
+    },
+    {
+      "path": "submission/cvat_export/v1/N99_clip_357_hieu.xml",
+      "sha256_raw": "82d4047cf5b5a4bd076fc507fdb8ad7f86ec2ca659413e4920808d242bd9f5f5",
+      "frames": 50,
+      "task_id": "48",
+      "tracks": 13
+    }
+  ]
+}

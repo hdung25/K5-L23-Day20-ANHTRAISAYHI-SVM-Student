@@ -76,7 +76,16 @@ def build164():
   if cs:
    xx,yy,ww,hh=cv2.boundingRect(max(cs,key=cv2.contourArea));guide=[max(0,a-15)+xx-2,max(0,bb-15)+yy-2,max(0,a-15)+xx+ww+2,max(0,bb-15)+yy+hh+2]
   shape(info,f,guide,group='information')
- end(vertical,13);end(info,13)
+ end(vertical,13)
+ # Replace the heuristic sign boxes with image-reviewed corner guides.
+ for s in list(info):info.remove(s)
+ infokeys={0:[730,410,766,435],5:[790,371,841,401],10:[944,267,1017,316],12:[1105,176,1206,253],13:[1210,90,1279,167]}
+ for f in range(14):shape(info,f,interp(infokeys,f),group='information')
+ end(info,14)
+ side=track(root,9,'traffic_light')
+ sidekeys={0:[711,436,738,470],5:[765,400,804,449],10:[912,305,976,389],12:[1040,235,1150,345],13:[1140,158,1258,295]}
+ for f in range(14):shape(side,f,interp(sidekeys,f),color='red' if f==13 else 'unknown',type='vehicle')
+ end(side,14)
  # The later no-parking sign is a real red/blue disc, not storefront text.
  sign=track(root,3,'traffic_sign');boxes={};cxkeys={31:0,34:60,35:171,36:270,37:370,38:455,39:540,40:615,41:690,42:765,43:830,44:915,45:1055,46:1230}
  cykeys={31:400,34:394,35:399,36:400,37:398,38:383,39:375,40:355,41:330,42:312,43:290,44:250,45:160,46:100}

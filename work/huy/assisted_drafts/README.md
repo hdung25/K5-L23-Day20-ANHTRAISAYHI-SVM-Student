@@ -1,3 +1,5 @@
+> SNAPSHOT CŨ: bản nháp 9/2 track trước lần sửa tiếp. Bản hiện tại ở submission/cvat_export/v1 có 10/2 track; xem ANNOTATION_PROVENANCE.md và QC-AI. Không dùng snapshot này làm nguồn QC hiện tại.
+
 # Bản nhãn hỗ trợ — chưa phải bản cuối
 
 Hai XML được dựng từ video phục hồi đúng URL/mốc thời gian của metadata, nhập vào CVAT local rồi xuất CVAT for video 1.1, không kèm ảnh. Bí danh huy trong tên file chỉ phần việc bàn giao; người tạo bản nháp là trợ lý AI theo yêu cầu của Hiếu, không phải Huy gán độc lập.

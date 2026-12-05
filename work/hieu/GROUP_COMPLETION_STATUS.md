@@ -1,22 +1,23 @@
-# Trạng thái hoàn thiện nhóm — 05/12/2026
+# Trạng thái nhóm - 05/12/2026
 
-## Làm thêm trong lượt này
+## Đã có trong gói kỹ thuật
 
-- [x] Phục hồi đúng nguồn và mốc metadata cho clip_164 và clip_224: mỗi clip 50 frame, 5 fps, rộng 1280 px.
-- [x] Tạo 2 task CVAT local có tên AI_ASSISTED_DRAFT_NOT_INDEPENDENT; xuất XML video 1.1 đã scrub vào work/huy/assisted_drafts.
-- [x] Kiểm định dạng 2/2 XML: đạt. check_tracks: 43 ứng viên clip_164, 0 clip_224. Đây chưa phải kết quả QC.
-- [x] Nháp Slide 4: 10 ca biên (A5/B4/C1), 3 CR đề xuất, 0 có bằng chứng gửi/duyệt.
+Kiểm cuối: **26/26 lệnh PASS**, selftest và **107 unit test** đạt; session verify --submission báo đủ tệp/export. PASS này không kiểm chứng tính độc lập hoặc phê duyệt chất lượng.
 
-## Chưa hoàn tất
+- [x] 11 XML bắt buộc theo bộ 2 annotator: 2 v0, 9 v1 (6 clip riêng + 2 overlap + 1 tham chiếu AI); mỗi file 50 frame.
+- [x] Model/review và prelabel_report: 1 accept, 1 edit, 8 delete, 4 missed; snapshot frozen giữ nguyên.
+- [x] Báo cáo IAA hai vòng và Gold từ script; v1 F1 kỹ thuật 0,8042, không phải phép đo độc lập.
+- [x] 70 tọa độ/7 clip đã tự rà hình bằng AI, có hash; 23 pending, 0 kiểm chéo người độc lập.
+- [x] Memo ⏸ Hold, 10 ca biên, 3 CR đề xuất, guideline v1 fallback giữ nguyên v0.
+- [x] Bộ present.pdf 5 trang và câu trả lời exit/retro dựa trên số liệu, ghi rõ cần thành viên xác nhận.
+- [x] AI privacy first-pass cho 4 clip phục hồi; video/ảnh ở local, không đưa vào Git.
 
-- [ ] Hoàn thiện hình học/vòng đời và rà nhãn sót của 2 bản nháp Huy; các ca cụ thể ghi trong work/huy/assisted_drafts/README.md.
-- [ ] Bổ sung overlap Huy v0 và Dũng/Huy v1 đáp ứng quy trình gán độc lập. Có 2 bản v0 và 1 bản v1 trong submission. Một trợ lý làm cả các bản thay thế không tạo ra 3 annotator độc lập.
-- [ ] Phân xử team-gold sau các bản v1; chưa có team-gold trong submission.
-- [ ] QC2 trên các bản cuối: mới có 20 tọa độ đang chờ kiểm, chưa đủ 60 nhãn đã kiểm. Không ghi 0 lỗi như bằng chứng đạt.
-- [ ] Chạy IAA đủ vòng và gold_compare khi có các đầu vào thật; iaa_report.md/gold_report.md cuối chưa có.
-- [ ] Xác nhận xử lý riêng tư trên video phục hồi; không đưa video/ảnh vào Git.
-- [ ] Chốt memo, present.pdf cuối và exit ticket theo kết quả thực tế. Đã có present_draft.pdf 5 trang và các nháp có ghi giới hạn.
+## Điều kiện chất lượng chưa hoàn tất
 
-Guideline v1 giữ nguyên v0; changelog ghi Chưa áp dụng thay đổi, đúng phương án dự phòng khi 0 CR được duyệt. Không có xác nhận Coach được tự tạo.
+- [ ] Người khác xác nhận/sửa 23 mẫu pending và rà lại 70 mẫu nếu cần kiểm chéo độc lập.
+- [ ] Dũng/Hiếu xác nhận quy trình v1 độc lập; Quân/người thay thế phân xử tham chiếu task54. Bản AI hiện tại không đáp ứng tính độc lập dù checker định dạng có thể PASS.
+- [ ] Phản hồi thực tế của CR: hiện 0 được duyệt; chưa áp dụng rule mới.
+- [ ] Kiểm riêng tư native frame, sửa các vùng che thiếu/che nhầm trước khi dùng/chia sẻ video đã xử lý.
+- [ ] Thành viên xác nhận phần tự chấm/retro; chưa giả mạo trải nghiệm hay chữ ký.
 
-Lệnh session verify vừa chạy vẫn báo thiếu 2 clip riêng cuối, báo cáo IAA/Gold, present.pdf, các bản overlap và team-gold. Bản nháp trong work không được tính là bản nộp hoàn tất. Chi tiết kiểm tra trước đó: RUN_ALL_RESULTS.md; không đổi các snapshot frozen Task2/v0 Hiếu.
+Không xác nhận đạt 90% điểm hoặc 90% yêu cầu chất lượng. Đây là bộ kỹ thuật có nguồn hỗ trợ minh bạch; xem submission/ANNOTATION_PROVENANCE.md trước khi đọc điểm/số của script. Kết quả kiểm tra tái lập: RUN_ALL_RESULTS.md.

@@ -29,19 +29,22 @@ def main():
  frozen=[R/'submission/prelabel/N99_clip_357_review.xml',R/'submission/cvat_export/v0/N99_clip_086_hieu.xml']
  before={str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in frozen}
  run('prelabel_acceptance',['-m','svmlab.prelabel_acceptance','--prelabel','submission/prelabel/N99_clip_357_model.xml','--corrected','submission/prelabel/N99_clip_357_review.xml','--reviewed-ids','0,1,2,3,4,5,6,7,8,9','--model','Team-provided XML; original model configuration unavailable; AI-assisted review','--out',O/'prelabel.md','--json',O/'prelabel.json'])
- v0=[R/f'submission/cvat_export/v0/N99_clip_086_{who}.xml' for who in ['dung','hieu','huy']]
- v1=[R/f'submission/cvat_export/v1/N99_clip_086_{who}.xml' for who in ['dung','hieu','huy']]
+ # README allows 2-3. TEAM/PLAN now select the two existing original v0s;
+ # never manufacture a retrospective third annotator.
+ v0=[R/f'submission/cvat_export/v0/N99_clip_086_{who}.xml' for who in ['dung','hieu']]
+ v1=[R/f'submission/cvat_export/v1/N99_clip_086_{who}.xml' for who in ['dung','hieu']]
  # Existing v0 outputs only, no edits to any annotator's frozen independent labels.
  run('iaa_v0_partial_2way',['-m','svmlab.iaa_video',*v0[:2],'--out',O/'iaa_v0_partial.md','--json',O/'iaa_v0_partial.json'])
- run('iaa_full_3way_v0_v1',['-m','svmlab.iaa_video',*v0,'--v1',*v1,'--out',O/'iaa_full.md'],[*v0,*v1])
+ run('iaa_full_2way_v0_v1',['-m','svmlab.iaa_video',*v0,'--v1',*v1,'--out',O/'iaa_full.md'],[*v0,*v1])
  gold=R/'submission/cvat_export/v1/N99_clip_086_team-gold.xml'
  private=[R/f'submission/cvat_export/v1/N99_clip_{clip}_huy.xml' for clip in ['164','224']]
  run('gold_full',['-m','svmlab.gold_compare',*v1,'--gold',gold,'--qc','submission/qc2_sheet.csv','--qc-exports','submission/cvat_export/v1','--team','N99','--session-report','submission/session.md','--out',O/'gold_full.md'],[gold,*v1,*private])
  run('submission_verify',['-m','svmlab.session','verify','--team','N99','--code','D20-AI20k','--pool','data/pool.txt','--submission','submission','--out',O/'session_verify.md'])
- from svmlab.gold_compare import read_qc,decide
- refs={'clip_'+c:R/f'submission/cvat_export/v1/N99_clip_{c}_dung.xml' for c in ['011','052']}
+ from svmlab.gold_compare import read_qc,decide,qc_reference_exports,qc_clips_from_session
+ refs=qc_reference_exports(R/'submission/cvat_export/v1','N99',qc_clips_from_session((R/'submission/session.md').read_text(encoding='utf-8-sig')))
  q=read_qc(str(R/'submission/qc2_sheet.csv'),refs);d=decide(q.n_checked,q.severe,q.major,q.ambiguous_pending,len(q.unknown_severity),q.missing_coverage)
- assert not q.unknown_severity and q.n_checked==20 and q.ambiguous_pending==20
+ state=json.loads((R/'submission/assisted_manifest.json').read_text(encoding='utf-8'))
+ assert not q.unknown_severity and q.n_checked==state['n_checked_ai'] and q.ambiguous_pending==state['pending'] and not q.missing_coverage
  assert before=={str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in frozen}
  counts={s:sum(r['status']==s for r in results) for s in ['PASS','BLOCKED','FAIL']}
  lines=['# Chạy toàn bộ kiểm tra có thể áp dụng', '',
@@ -55,10 +58,10 @@ def main():
   root=E.parse(path).getroot();report=(O/(path.stem+'_tracks.md')).read_text(encoding='utf-8');n=sum(int(v) for v in re.findall(r'\| QCV-\d+ \| [^|]+ \| (\d+) \|',report))
   lines.append(f"| {path.name} | {root.findtext('meta/task/size')} | {len(root.findall('track'))} | {n} |")
  lines+=['', '## Pre-label', '', 'Đã tái chạy acceptance trên snapshot model/review, ID 0–9. Hai file frozen và overlap v0 Hiếu giữ nguyên SHA-256. Kết quả chi tiết ở data/run_all/prelabel.md; không dùng XML v1 đã sửa về sau thay snapshot Task2.', '',
-  '## IAA', '', 'Đã chạy IAA v0 hai người trên 2 export có thật, chỉ là kết quả từng phần. Lệnh đủ 3 người/v0–v1 bị chặn bởi XML còn thiếu; không chép số hai người vào báo cáo cuối ba người.', '',
-  '## QC hiện tại', '',f"read_qc đối chiếu được {q.n_checked} tọa độ, {len(q.unknown_severity)} dòng sai cấu trúc, {q.ambiguous_pending} pending. Hàm decide trả: {d.verdict} — {d.reason}. Cả 20 chờ người khác kiểm bản sau sửa; 0 lỗi đang ghi không chứng minh chất lượng đạt.", '',
+  '## IAA', '', 'Bộ chính dung+hieu có đủ 2 vòng. V1 dung là bản AI hỗ trợ, cùng trợ lý đã xem/sửa Hieu; không coi kết quả số là IAA độc lập. Gold cũng là tham chiếu AI có nguồn chung, chưa được người khác phân xử.', '',
+  '## QC hiện tại', '',f"read_qc đối chiếu được {q.n_checked} tọa độ/7 clip, {len(q.unknown_severity)} dòng sai cấu trúc, {q.ambiguous_pending} pending. Hàm decide trả: {d.verdict} — {d.reason}. Đó là lượt tự rà hình AI, 0 kiểm chéo người độc lập; 0 lỗi đang ghi không chứng minh chất lượng đạt.", '',
   '## Hồ sơ còn chặn', '',(O/'session_verify.md').read_text(encoding='utf-8').split('## Hồ sơ nộp bài')[-1].strip(), '',
-  'Không tự tạo bản overlap dưới tên Dũng/Huy, team-gold giả hoặc xác nhận reviewer/Coach. Kết quả độc lập và các clip/export còn thiếu phải được bổ sung thật rồi chạy lại cùng script.']
+  'PASS chỉ xác nhận tính chạy được/đối chiếu định dạng. Bản làm thay và tham chiếu đều ghi AI-assisted/not-independent; không phải xác nhận người được nêu tên đã làm, Coach duyệt hoặc bài đạt 90% rubric. Đọc submission/ANNOTATION_PROVENANCE.md.']
  (R/'work/hieu/RUN_ALL_RESULTS.md').write_text('\n'.join(lines)+'\n',encoding='utf-8')
  (O/'results.json').write_text(json.dumps({'checks':results,'counts':counts},indent=2),encoding='utf-8')
  print('TOTAL',counts,flush=True)

@@ -1,10 +1,5 @@
-# Memo quyết định (5 dòng)
-
-<!-- Điền số liệu thật sau khi chạy gold_compare. Mỗi kết luận phải có số đi kèm (−5 điểm nếu thiếu số). -->
-<!-- Chọn đúng một kết luận khớp gold_report.md: ✓ Release, ⏸ Hold hoặc ↻ Rework. -->
-
-Nhóm: N99 (ANHTRAISAYHI · L2) · Guideline: v1 · Ngày: 2026-12-04
-Mẫu kiểm: [N] nhãn (≥ 60) · lỗi nặng: [N] · lỗi chính: [X]% · lỗi nhẹ: [N]
-Đồng thuận (overlap clip `clip_086`): F1 [v0] → [v1], kappa [v0] → [v1], α [v1] (CI [lo–hi]), ID switch/100 track-frame [v0] → [v1]
-Quyết định: [✓ Release / ⏸ Hold / ↻ Rework] — lý do: [dẫn số liệu QC và điều kiện quy tắc quyết định]
-Rủi ro còn lại: chỉ 1/7 clip (14,3%) ban đêm (`clip_086`), 0/7 clip hoàng hôn/mưa, và 1/7 clip cầu/lối lên cầu (`clip_357`) theo `clip_metadata.csv`
+Nhóm: N99 (L2) · Guideline v1 giữ nguyên v0, 0 CR duyệt · Ngày: 2026-12-05
+Mẫu: 70 nhãn/7 clip do AI tự rà hình; 23 ca mơ hồ, 0 kiểm chéo người độc lập; lỗi chính đã xác nhận 0, lỗi nặng 0; không coi là tỷ lệ lỗi độc lập.
+Đồng thuận kỹ thuật: F1 v0 0.0000 → v1 0.8042; v1 dùng chung trợ lý nên không phải bằng chứng cải thiện độc lập; tham chiếu gold cũng có nguồn chung.
+Quyết định: ⏸ Hold — còn 23 ca mơ hồ chưa được duyệt; chưa phê duyệt Release hoặc xác nhận đạt 90% rubric.
+Rủi ro: 1 bản v1 overlap làm thay, gold AI chưa được QA phân xử độc lập, 0 CR duyệt và riêng tư video phục hồi chưa có xác nhận độc lập.
