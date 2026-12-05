@@ -19,4 +19,10 @@
 
 Ghi chú bàn giao mới nhất:
 
+- Sau lần sửa cuối 011/052: XML mới đủ 50 frame, 2/3 track tương ứng. Đã rút kết quả QC cũ và lấy lại 20 tọa độ mới, đều chờ reviewer độc lập; không ghi Quân đã xác nhận và không giữ 4 lỗi cũ trên nhãn mới. Xem work/hieu/REPAIR_STATUS_LATEST.md.
+
+- Cập nhật local 2026-12-05 theo yêu cầu Hiếu nhờ trợ lý nhận việc: 20 mẫu 011/052 đã được xem từ video nguồn khôi phục và ghi đúng tên nguồn hỗ trợ; 4 lỗi track, 7 chưa thấy lỗi rõ, 9 pending. Không ghi Quân đã trực tiếp kiểm. 20 mẫu còn lại chờ team-gold/clip_164.
+- QC từng phần chạy bằng hàm thật của gold_compare trả “Kiểm thêm”, n=20<60; chưa có gold F1. Chi tiết work/hieu/recovered_qc_review.md và qc_report_partial.md. Raw nguồn khôi phục chỉ private local.
+- Slide5 và dữ kiện exit/retro đã có nháp hỗ trợ, Quân cần xác nhận phần trải nghiệm cá nhân. Team-gold và quyết định cuối chưa xong. Chưa commit/push đợt hỗ trợ này.
+
 - (Mỗi khi xong 1 bước, chạy `py scripts/team_sync.py sync --who quan --merge -m "xong ..."` để tự động đồng bộ không conflict)
