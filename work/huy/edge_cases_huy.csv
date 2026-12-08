@@ -1,1 +1,5 @@
 ec_id,clip,frame,description,choices,triage,rule_id,cr_id,status
+EC-Y01,clip_164,0,Hai biển tròn quay mặt sau (XML v1 track #5 và #6) đang gán traffic_sign group=other; guideline v0 chưa nói biển quay mặt sau có gán không,Gán group=other | Không gán vì không thấy mặt biển,B,R-TRK-04,,open_AI_observed_after_team_close
+EC-Y02,clip_164,0,"road_curb track #7 bám theo vạch sơn trắng sát lề thay vì chân bó vỉa giáp lòng đường (ước lượng bằng mắt, chưa đo)",Kéo polyline về chân bó vỉa theo CR-H02 | Giữ nguyên,A,R-TRK-02,CR-H02,open_AI_observed_after_team_close
+EC-Y03,clip_224,25,Có đoạn vạch sơn trắng đứt ở phần dưới khung hình nhưng XML v1 không có track lane nào,Thêm track lane style=dashed | Bỏ qua vì vạch mờ,B,R-TRK-04,,open_AI_observed_after_team_close
+EC-Y04,clip_224,15,Lề trái (road_curb #0) bị xe buýt che và track kết thúc sau f15; chưa rõ khi che kéo dài thì dùng occluded hay outside,outside khi che kín | occluded và giữ polyline suy đoán,B,R-TRK-02,,open_AI_observed_after_team_close
